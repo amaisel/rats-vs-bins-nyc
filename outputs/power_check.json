@@ -1,0 +1,42 @@
+{
+  "O1_rat_sightings": {
+    "log_50": -0.29644575152098485,
+    "log_80": -0.4993008089045908,
+    "sd": 0.19409992753776772,
+    "pct_50": -0.2565440424749227,
+    "pct_80": -0.3930451111596712,
+    "n_placebo_estimates": 93,
+    "q05": -0.3260263772143407,
+    "median": -0.02958062569335584,
+    "q80": 0.17327443169025009,
+    "detects_23pct_drop_at_50pct_power": false,
+    "detects_23pct_drop_at_80pct_power": false
+  },
+  "O2_rat_activity_share": {
+    "log_50": -1.305892350805251,
+    "log_80": -1.755788158258669,
+    "sd": 0.8027946612951049,
+    "pct_50": -0.7290693380505339,
+    "pct_80": -0.8272289822889636,
+    "n_placebo_estimates": 94,
+    "q05": -1.074447261793176,
+    "median": 0.231445089012075,
+    "q80": 0.681340896465493,
+    "detects_23pct_drop_at_50pct_power": false,
+    "detects_23pct_drop_at_80pct_power": false
+  },
+  "O2_inspection_volume": {
+    "log_50": -1.4520810667289463,
+    "log_80": -1.8657388606699574,
+    "sd": 0.8800642326625867,
+    "pct_50": -0.7659173607374806,
+    "pct_80": -0.8452181945628243,
+    "n_placebo_estimates": 94,
+    "q05": -1.9509630284510815,
+    "median": -0.4988819617221352,
+    "q80": -0.08522416778112402,
+    "detects_23pct_drop_at_50pct_power": false,
+    "detects_23pct_drop_at_80pct_power": false
+  },
+  "note": "Effects are log-scale shifts needed so that MN09's estimate falls below the 5th percentile of placebos with 50%/80% probability. True power is lower because the decision rule adds other conditions."
+}

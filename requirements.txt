@@ -1,4 +1,8 @@
+numpy
 pandas
-geopandas
+scipy
+statsmodels
+shapely
 matplotlib
-pyarrow
+requests
+pytest

@@ -1,22 +1,26 @@
 # Rats vs bins NYC
 
-Did West Harlem's street trash bins cut rats more than would have happened anyway? This project tests the city's containerization claims with 311 complaints and health inspections, and maps where rat problems have risen and fallen since 2018.
+Did West Harlem's street trash bins cut rats more than would have happened anyway?
 
-**Status: early draft.** The data loads and there are draft maps of raw changes. There is no analysis plan or estimate of the bins' effect yet. Raw West Harlem numbers were looked at before a plan was written, and the plan will say so. See [docs/HANDOFF.md](docs/HANDOFF.md).
+**Answer: there is no evidence that they cut 311 rat reports beyond similar districts.** In the first year of the full rollout (June 2025 to May 2026), West Harlem's reports ran 16% higher than its comparison districts predicted, with a 90% range of 21% lower to 68% higher. Reports there did fall 22% year over year, but the 10 most similar districts fell 19%. Health inspections lean slightly toward fewer rats (12% lower odds, range 76% lower to 35% higher), which is also not distinguishable from no effect.
 
-![Draft maps of changes in rat sightings and inspection findings](maps/draft-change-maps.png)
+The study can only detect large effects: 311 reports would need to fall about 26% beyond similar districts for even a 50% chance of a clear result, and about 39% for an 80% chance. A modest real effect can't be ruled out.
 
-## Rebuild
+- [Write-up](docs/writeup.md): results, checks and limits
+- [Analysis plan](docs/analysis-plan.md), frozen at tag `plan-v3`, and the [deviations log](docs/deviations.md)
+- [Independent reviews](docs/reviews/) of the plan, results and write-up
+- `outputs/results.json`: every estimate. `review/`: the independent recomputation code.
+
+**Status:** analysis finished and reviewed. The maps in `outputs/maps` are drafts and not ready to publish.
+
+**Not a blind analysis.** Raw West Harlem numbers, the city's published 23% drop, and a first set of draft neighborhood maps covering 2025-26 had all been seen before the plan was frozen. Those first maps are in commit `35d993b`; the current study replaces them.
+
+## Rerun
 
 ```bash
 pip install -r requirements.txt
-bash code/fetch.sh data/raw      # several minutes, NYC Open Data
-python3 code/prep.py data/raw
-python3 code/maps.py data maps
+python3 -m pytest
+python3 scripts/did.py            # estimates, from the panels in data/derived
 ```
 
-`fetch.sh` prints `FAIL <file>` when a download times out. Rerun that line of `code/jobs.txt`.
-
-## Data
-
-NYC Open Data: 311 service requests (`76ig-c548` to 2019, `erm2-nwe9` from 2020), rodent inspections (`p937-wjvj`), 2020 neighborhood areas (`9nt8-h7nd`), community districts (`5crt-au7u`).
+To rebuild from raw data, run `scripts/fetch.py` and then `scripts/build_panels.py`. The frozen raw files (about 170 MB) are not in git, and New York City revises its data, so a new download may not match exactly. The street centerline file used for one sensitivity check was fetched separately (deviation 5).

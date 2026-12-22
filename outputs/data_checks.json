@@ -1,0 +1,174 @@
+{
+  "n_districts": 59,
+  "sr311_dupe_unique_keys_dropped": 0,
+  "sr311_descriptors": {
+    "Rat Sighting": 242429,
+    "Condition Attracting Rodents": 82345,
+    "Signs of Rodents": 42418,
+    "Mouse Sighting": 40433,
+    "Rodent Bite - PCS Only": 62
+  },
+  "sr311_channel_by_year_MN09": {
+    "2015": {
+      "MOBILE": 0.188,
+      "ONLINE": 0.215,
+      "PHONE": 0.596,
+      "UNKNOWN": 0.002
+    },
+    "2016": {
+      "MOBILE": 0.244,
+      "ONLINE": 0.208,
+      "PHONE": 0.544,
+      "UNKNOWN": 0.004
+    },
+    "2017": {
+      "MOBILE": 0.297,
+      "ONLINE": 0.187,
+      "PHONE": 0.516,
+      "UNKNOWN": 0.0
+    },
+    "2018": {
+      "MOBILE": 0.378,
+      "ONLINE": 0.202,
+      "PHONE": 0.42,
+      "UNKNOWN": 0.0
+    },
+    "2019": {
+      "MOBILE": 0.436,
+      "ONLINE": 0.198,
+      "PHONE": 0.366,
+      "UNKNOWN": 0.0
+    },
+    "2020": {
+      "MOBILE": 0.491,
+      "ONLINE": 0.172,
+      "PHONE": 0.337,
+      "UNKNOWN": 0.0
+    },
+    "2021": {
+      "MOBILE": 0.439,
+      "ONLINE": 0.222,
+      "PHONE": 0.34,
+      "UNKNOWN": 0.0
+    },
+    "2022": {
+      "MOBILE": 0.468,
+      "ONLINE": 0.229,
+      "PHONE": 0.303,
+      "UNKNOWN": 0.0
+    },
+    "2023": {
+      "MOBILE": 0.487,
+      "ONLINE": 0.244,
+      "PHONE": 0.269,
+      "UNKNOWN": 0.0
+    },
+    "2024": {
+      "MOBILE": 0.344,
+      "ONLINE": 0.33,
+      "PHONE": 0.327,
+      "UNKNOWN": 0.0
+    },
+    "2025": {
+      "MOBILE": 0.249,
+      "ONLINE": 0.426,
+      "PHONE": 0.325,
+      "UNKNOWN": 0.0
+    },
+    "2026": {
+      "MOBILE": 0.138,
+      "ONLINE": 0.539,
+      "PHONE": 0.323,
+      "UNKNOWN": 0.0
+    }
+  },
+  "field_polygon_agreement": {
+    "BK01": 0.9997,
+    "BK02": 0.9986,
+    "BK03": 0.9986,
+    "BK04": 0.9981,
+    "BK05": 0.9997,
+    "BK06": 0.9994,
+    "BK07": 0.9957,
+    "BK08": 0.9994,
+    "BK09": 0.9978,
+    "BK10": 0.9991,
+    "BK11": 0.9983,
+    "BK12": 0.9965,
+    "BK13": 0.9994,
+    "BK14": 0.9977,
+    "BK15": 0.9958,
+    "BK16": 0.9959,
+    "BK17": 0.9927,
+    "BK18": 0.9995,
+    "BX01": 0.9998,
+    "BX02": 0.9955,
+    "BX03": 0.9971,
+    "BX04": 0.9994,
+    "BX05": 0.9981,
+    "BX06": 0.9994,
+    "BX07": 0.9992,
+    "BX08": 0.9995,
+    "BX09": 0.9982,
+    "BX10": 0.9977,
+    "BX11": 0.9985,
+    "BX12": 0.9987,
+    "MN01": 0.9989,
+    "MN02": 0.9998,
+    "MN03": 0.9995,
+    "MN04": 0.9992,
+    "MN05": 0.9884,
+    "MN06": 0.9943,
+    "MN07": 0.9999,
+    "MN08": 0.9998,
+    "MN09": 0.9944,
+    "MN10": 0.9981,
+    "MN11": 0.9951,
+    "MN12": 0.9982,
+    "QN01": 1.0,
+    "QN02": 0.998,
+    "QN03": 1.0,
+    "QN04": 0.9988,
+    "QN05": 0.9989,
+    "QN06": 0.9974,
+    "QN07": 0.9998,
+    "QN08": 0.9994,
+    "QN09": 0.9988,
+    "QN10": 0.9987,
+    "QN11": 0.9988,
+    "QN12": 0.9983,
+    "QN13": 0.9994,
+    "QN14": 0.9996,
+    "SI01": 1.0,
+    "SI02": 0.9992,
+    "SI03": 0.9974
+  },
+  "sr311_period_range": [
+    "2015-01",
+    "2026-12"
+  ],
+  "inspection_exact_dupes_dropped": 150,
+  "inspection_types": {
+    "Initial": 1633930,
+    "Treatments": 372593,
+    "Compliance": 369320,
+    "Stoppage": 14853,
+    "Clean Ups": 1916
+  },
+  "inspection_results": {
+    "Passed": 1387029,
+    "Failed for Rat Activity": 338800,
+    "Bait applied": 334029,
+    "Failed for Other Reason": 164751,
+    "Failed for Rat Activity and Other Reason": 112670,
+    "Monitoring visit": 38564,
+    "Stoppage done": 14853,
+    "Cleanup done": 1916
+  },
+  "inspection_property_key_kind": {
+    "BBL": 2315571,
+    "PT4": 40512,
+    "BIN": 84
+  },
+  "o2_preinspected_properties": 141915
+}
