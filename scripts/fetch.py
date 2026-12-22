@@ -27,7 +27,7 @@ PAGE = 50_000
 SR311 = "erm2-nwe9"          # 311 Service Requests from 2020 to Present
 SR311_OLD = "76ig-c548"      # 311 Service Requests from 2010 to 2019 (split Dec 2025)
 INSPECT = "p937-wjvj"        # DOHMH Rodent Inspection
-CD_BOUNDS = "jp9i-3b7y"      # Community Districts (NYC Planning) - verify
+CD_BOUNDS = "5crt-au7u"      # Community Districts (NYC Planning), field boro_cd
 NTA2020 = "9nt8-h7nd"        # 2020 Neighborhood Tabulation Areas - verify
 CENTERLINE = "inkn-q76z"     # NYC Street Centerline (CSCL) - verify; optional
 PLUTO = "64uk-42ks"          # Primary Land Use Tax Lot Output - verify
@@ -134,7 +134,10 @@ def main() -> None:
     manifest["files"]["sr311_negcontrols.csv"] = {"datasets": {SR311_OLD: n_old, SR311: n_new}, "query": q,
                                                   "rowsUpdatedAt_after": {d: rows_updated_at(d) for d in (SR311_OLD, SR311)}}
 
-    q = {"$where": f"inspection_date >= {since}"}
+    q = {"$select": "job_ticket_or_work_order_id,job_id,job_progress,inspection_type,inspection_date,result,"
+                    "approved_date,bbl,bin,boro_code,block,lot,house_number,street_name,zip_code,borough,"
+                    "latitude,longitude,community_board,nta",
+         "$where": f"inspection_date >= {since}"}
     manifest["files"]["inspections.csv"] = {"server_count": row_count(INSPECT, q["$where"]),
         "dataset": INSPECT, "query": q, "rowsUpdatedAt": rows_updated_at(INSPECT),
         "rows": paged_csv(INSPECT, q, out / "inspections.csv")}
@@ -145,8 +148,8 @@ def main() -> None:
 
     # Optional (non-fatal): street centerlines for the S3 Hamilton Heights polygon corners.
     try:
-        q = {"$where": "upper(full_stree) in('BROADWAY','AMSTERDAM AVENUE','WEST 142 STREET',"
-                       "'WEST 153 STREET') AND borocode='1'", "$limit": "5000"}
+        q = {"$where": "upper(full_street_name) in('BROADWAY','AMSTERDAM AVENUE','WEST 142 STREET',"
+                       "'WEST 153 STREET') AND boroughcode='1'", "$limit": "5000"}
         r = get(f"{BASE}/resource/{CENTERLINE}.geojson", q)
         (out / "centerline_s3.geojson").write_bytes(r.content)
         manifest["files"]["centerline_s3.geojson"] = {"dataset": CENTERLINE, "query": q,
