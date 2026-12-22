@@ -28,8 +28,8 @@ def main() -> None:
         assert pts, (a, b)
         return (float(np.mean([q.x for q in pts])), float(np.mean([q.y for q in pts])))
 
-    c = [corner("BROADWAY", "WEST 142 STREET"), corner("AMSTERDAM AVENUE", "WEST 142 STREET"),
-         corner("AMSTERDAM AVENUE", "WEST 153 STREET"), corner("BROADWAY", "WEST 153 STREET")]
+    c = [corner("BROADWAY", "W  142 ST"), corner("AMSTERDAM AVE", "W  142 ST"),
+         corner("AMSTERDAM AVE", "W  153 ST"), corner("BROADWAY", "W  153 ST")]
     m = Polygon([((x - c[0][0]) * KX, (y - c[0][1]) * KY) for x, y in c]).buffer(60, join_style=2)
     poly = Polygon([(x / KX + c[0][0], y / KY + c[0][1]) for x, y in m.exterior.coords])
     out = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": mapping(poly),

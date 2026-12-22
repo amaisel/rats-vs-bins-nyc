@@ -173,6 +173,7 @@ def main(s3: bool = False) -> None:
     miss = lat.isna() | lon.isna() | (lat == 0)
     lat[miss] = pd.to_numeric(ins.loc[miss, "bbl10"].map(pl["latitude"]), errors="coerce")
     lon[miss] = pd.to_numeric(ins.loc[miss, "bbl10"].map(pl["longitude"]), errors="coerce")
+    ins["lat"], ins["lon"] = lat, lon
     ins["district"] = assign(lat, lon, names, geoms)
     if s3:
         ins["district"] = drop_s3(ins["district"], lat, lon, poly)
@@ -184,7 +185,7 @@ def main(s3: bool = False) -> None:
     bin_ok = bin_s.str.fullmatch(r"[1-5]\d{6}") & ~bin_s.str.fullmatch(r"[1-5]000000")
     ins["prop"] = np.where(bbl_ok, "BBL" + ins["bbl10"],
                            np.where(bin_ok, "BIN" + bin_s,
-                                    "PT" + lat.round(5).astype(str) + "," + lon.round(5).astype(str)))
+                                    "PT" + ins["lat"].round(5).astype(str) + "," + ins["lon"].round(5).astype(str)))
     checks["inspection_property_key_kind"] = ins["prop"].str[:3].value_counts().to_dict()
     init = ins[ins["inspection_type"].fillna("").str.strip().str.lower() == "initial"].copy()
     init["rat"] = init["result"].fillna("").str.strip().str.lower() == "rat activity"

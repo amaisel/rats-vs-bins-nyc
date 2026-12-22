@@ -165,8 +165,8 @@ def main() -> None:
 
     # Optional (non-fatal): street centerlines for the S3 Hamilton Heights polygon corners.
     try:
-        q = {"$where": "upper(full_street_name) in('BROADWAY','AMSTERDAM AVENUE','WEST 142 STREET',"
-                       "'WEST 153 STREET') AND boroughcode='1'", "$limit": "5000"}
+        q = {"$where": "upper(full_street_name) in('BROADWAY','AMSTERDAM AVE','W  142 ST',"
+                       "'W  153 ST') AND boroughcode='1'", "$limit": "5000"}
         r = get(f"{BASE}/resource/{CENTERLINE}.geojson", q)
         (out / "centerline_s3.geojson").write_bytes(r.content)
         manifest["files"]["centerline_s3.geojson"] = {"dataset": CENTERLINE, "query": q,
