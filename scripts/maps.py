@@ -178,9 +178,25 @@ def main() -> None:
             shrunk.loc[idx, yr] = (y.loc[idx, yr] + al) / (n.loc[idx, yr] + al + be)
     shrunk.to_csv(OUT / "nta_inspection_share_shrunk.csv")
     n.to_csv(OUT / "nta_inspected_properties.csv")
-    # change via posterior simulation, periods pooled
-    nA, yA = n[list(EARLY)].sum(axis=1), y[list(EARLY)].sum(axis=1)
-    nB, yB = n[list(LATE)].sum(axis=1), y[list(LATE)].sum(axis=1)
+    # change via posterior simulation, periods pooled.
+    # Added after the first run (deviation 8): inspections arrive in sweeps, so counts are more
+    # variable than binomial. Estimate a dispersion factor phi from year-to-year variation within
+    # each period and shrink effective counts by it; also show change relative to the borough.
+    chi, df_ = 0.0, 0
+    for yrs in (EARLY, LATE):
+        nn, yy = n[list(yrs)], y[list(yrs)]
+        ok = (nn >= MIN_N).all(axis=1)
+        pp = yy[ok].sum(axis=1) / nn[ok].sum(axis=1)
+        e = nn[ok].mul(pp, axis=0)
+        v = nn[ok].mul(pp * (1 - pp), axis=0)
+        m = v > 0
+        chi += float((((yy[ok] - e) ** 2 / v)[m]).sum().sum())
+        df_ += int(m.sum().sum()) - int(ok.sum())
+    phi_ins = max(chi / max(df_, 1), 1.0)
+    notes["inspection_overdispersion_phi"] = phi_ins
+    nA, yA = n[list(EARLY)].sum(axis=1) / phi_ins, y[list(EARLY)].sum(axis=1) / phi_ins
+    nB, yB = n[list(LATE)].sum(axis=1) / phi_ins, y[list(LATE)].sum(axis=1) / phi_ins
+    nA_raw, nB_raw = n[list(EARLY)].sum(axis=1), n[list(LATE)].sum(axis=1)
     lr_ins = np.full(len(names), np.nan)
     p_ins = np.full(len(names), np.nan)
     for bo in np.unique(boro):
@@ -188,7 +204,7 @@ def main() -> None:
         aA, bA = eb_prior(yA.values[idx], nA.values[idx])
         aB, bB = eb_prior(yB.values[idx], nB.values[idx])
         for i in idx:
-            if nA.iloc[i] < MIN_N or nB.iloc[i] < MIN_N:
+            if nA_raw.iloc[i] < MIN_N or nB_raw.iloc[i] < MIN_N:
                 continue
             dA = RNG.beta(aA + yA.iloc[i], bA + nA.iloc[i] - yA.iloc[i], 4000)
             dB = RNG.beta(aB + yB.iloc[i], bB + nB.iloc[i] - yB.iloc[i], 4000)
@@ -196,13 +212,22 @@ def main() -> None:
             lr_ins[i] = float(np.median(d))
             p_ins[i] = 2 * min((d > 0).mean(), (d < 0).mean())
     hl_ins = bh(p_ins)
+    # relative to borough: subtract the borough's pooled log ratio (descriptive, labelled addition)
+    bo_lr = {}
+    for bo in np.unique(boro):
+        idx = boro == bo
+        bo_lr[bo] = float(np.log((y.loc[idx, list(LATE)].values.sum() / n.loc[idx, list(LATE)].values.sum()) /
+                                 (y.loc[idx, list(EARLY)].values.sum() / n.loc[idx, list(EARLY)].values.sum())))
+    lr_ins_rel = lr_ins - np.array([bo_lr[b] for b in boro])
+    notes["inspection_borough_log_ratio"] = bo_lr
     notes["inspection_highlights"] = int(hl_ins.sum())
     notes["inspection_expected_false_highlights_at_most"] = round(0.10 * hl_ins.sum(), 1)
     notes["inspection_ntas_with_enough_data_for_change"] = int((~np.isnan(p_ins)).sum())
 
     pd.DataFrame({"name": meta.loc[names, "name"].values, "boro": boro, "units": units.values,
                   "rat311_2018_19": a.values, "rat311_2024_25": b.values, "log_ratio_311": lr311,
-                  "p_311": p311, "bh10_311": hl311, "insp_n_2018_19": nA.values, "insp_n_2024_25": nB.values,
+                  "p_311": p311, "bh10_311": hl311, "insp_n_2018_19": nA_raw.values, "insp_n_2024_25": nB_raw.values,
+                  "log_ratio_inspection_minus_borough": lr_ins_rel,
                   "log_ratio_inspection": lr_ins, "p_inspection": p_ins, "bh10_inspection": hl_ins},
                  index=names).to_csv(OUT / "nta_change_2018_19_vs_2024_25.csv")
 
@@ -230,13 +255,16 @@ def main() -> None:
     fig.savefig(OUT / "rat311_by_year.png", dpi=110)
     plt.close(fig)
 
-    fig, axes = plt.subplots(1, 2, figsize=(14, 7))
+    fig, axes = plt.subplots(1, 3, figsize=(20, 7))
     nrm = TwoSlopeNorm(0, -1, 1)
     draw(axes[0], geoms, np.clip(lr311, -1, 1), "RdBu_r", nrm, highlight=hl311,
          title=f"311 rat sightings, 2024-25 vs 2018-19 (log ratio)\noutlined: {hl311.sum()} pass FDR 10%")
     draw(axes[1], geoms, np.clip(lr_ins, -1, 1), "RdBu_r", nrm, hatched=np.isnan(lr_ins), highlight=hl_ins,
          title=f"Inspection rat-activity share, 2024-25 vs 2018-19 (log ratio)\noutlined: {hl_ins.sum()} pass FDR 10%")
-    fig.suptitle("Red = more rat signal, blue = less. DRAFT, not for publishing")
+    draw(axes[2], geoms, np.clip(lr_ins_rel, -1, 1), "RdBu_r", nrm, hatched=np.isnan(lr_ins_rel),
+         title="Inspection share change minus its borough's change\n(added; descriptive, no test)")
+    fig.suptitle("Red = more rat signal, blue = less. Citywide, the inspection failure share rose from about 10% "
+                 "to about 20%, which may reflect how inspections are targeted. DRAFT, not for publishing")
     fig.savefig(OUT / "change_2018_19_vs_2024_25.png", dpi=110)
     plt.close(fig)
     (OUT / "map_notes.json").write_text(json.dumps(notes, indent=2))
