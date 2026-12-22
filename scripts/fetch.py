@@ -29,6 +29,7 @@ SR311_OLD = "76ig-c548"      # 311 Service Requests from 2010 to 2019 (split Dec
 INSPECT = "p937-wjvj"        # DOHMH Rodent Inspection
 CD_BOUNDS = "jp9i-3b7y"      # Community Districts (NYC Planning) - verify
 NTA2020 = "9nt8-h7nd"        # 2020 Neighborhood Tabulation Areas - verify
+CENTERLINE = "inkn-q76z"     # NYC Street Centerline (CSCL) - verify; optional
 PLUTO = "64uk-42ks"          # Primary Land Use Tax Lot Output - verify
 # Still to add on first run (record ids in docs/deviations.md): DOHMH 2017 Rat
 # Mitigation Zone boundaries (plan S5). 2020 Census population by NTA: look up the NYC Planning table on first run and
@@ -138,9 +139,20 @@ def main() -> None:
         "dataset": INSPECT, "query": q, "rowsUpdatedAt": rows_updated_at(INSPECT),
         "rows": paged_csv(INSPECT, q, out / "inspections.csv")}
 
-    q = {"$select": "bbl,borough,block,lot,cd,unitsres,unitstotal,bldgclass,landuse,latitude,longitude"}
+    q = {"$select": "bbl,borough,block,lot,cd,address,unitsres,unitstotal,bldgclass,landuse,latitude,longitude"}
     manifest["files"]["pluto.csv"] = {"dataset": PLUTO, "query": q, "rowsUpdatedAt": rows_updated_at(PLUTO),
                                       "rows": paged_csv(PLUTO, q, out / "pluto.csv")}
+
+    # Optional (non-fatal): street centerlines for the S3 Hamilton Heights polygon corners.
+    try:
+        q = {"$where": "upper(full_stree) in('BROADWAY','AMSTERDAM AVENUE','WEST 142 STREET',"
+                       "'WEST 153 STREET') AND borocode='1'", "$limit": "5000"}
+        r = get(f"{BASE}/resource/{CENTERLINE}.geojson", q)
+        (out / "centerline_s3.geojson").write_bytes(r.content)
+        manifest["files"]["centerline_s3.geojson"] = {"dataset": CENTERLINE, "query": q,
+                                                      "features": len(r.json().get("features", []))}
+    except Exception as e:  # recorded; S3 then needs another source (log a deviation)
+        manifest["centerline_error"] = repr(e)
 
     for name, ds in [("community_districts.geojson", CD_BOUNDS), ("nta2020.geojson", NTA2020)]:
         r = get(f"{BASE}/resource/{ds}.geojson", {"$limit": "5000"})
