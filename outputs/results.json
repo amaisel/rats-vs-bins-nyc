@@ -1839,9 +1839,6 @@
       "SI03": -0.2988980692219748
     }
   },
-  "O2_vs_MN11_only": -0.11015290030149594,
-  "O1_verdict": "no sign of a reduction",
-  "O2_verdict": "consistent with a reduction but not distinguishable from what would have happened anyway",
   "O2_secondary_rat_activity_property_count": {
     "beta": -0.046999971575859584,
     "effect": -0.04591257529051429,
@@ -1918,5 +1915,8 @@
       "SI02": -0.33104737923383865,
       "SI03": -0.9468161123793865
     }
-  }
+  },
+  "O2_vs_MN11_only": -0.11015290030149594,
+  "O1_verdict": "no sign of a reduction",
+  "O2_verdict": "consistent with a reduction but not distinguishable from what would have happened anyway"
 }
