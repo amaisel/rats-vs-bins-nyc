@@ -27,6 +27,7 @@ import ratlib as R  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW, DER, OUT = ROOT / "data/raw", ROOT / "data/derived", ROOT / "outputs"
 BORO = {"1": "MN", "2": "BX", "3": "BK", "4": "QN", "5": "SI"}
+RAT_RESULTS = {"failed for rat activity", "failed for rat activity and other reason"}  # deviation 6
 BORO_NAME = {"MANHATTAN": "MN", "BRONX": "BX", "BROOKLYN": "BK", "QUEENS": "QN", "STATEN ISLAND": "SI"}
 
 
@@ -188,7 +189,7 @@ def main(s3: bool = False) -> None:
                                     "PT" + ins["lat"].round(5).astype(str) + "," + ins["lon"].round(5).astype(str)))
     checks["inspection_property_key_kind"] = ins["prop"].str[:3].value_counts().to_dict()
     init = ins[ins["inspection_type"].fillna("").str.strip().str.lower() == "initial"].copy()
-    init["rat"] = init["result"].fillna("").str.strip().str.lower() == "rat activity"
+    init["rat"] = init["result"].fillna("").str.strip().str.lower().isin(RAT_RESULTS)
     init["month"] = init["date"].dt.to_period("M")
     for anchor in (6, 1):
         init["q"] = R.quarter_start(init["month"].reset_index(drop=True), anchor).values

@@ -164,7 +164,7 @@ def main() -> None:
                            pd.to_numeric(ins["latitude"]).round(5).astype(str) + "," +
                            pd.to_numeric(ins["longitude"]).round(5).astype(str))
     ins["year"] = ins["date"].dt.year
-    ins["rat"] = ins["result"].fillna("").str.strip().str.lower() == "rat activity"
+    ins["rat"] = ins["result"].fillna("").str.strip().str.lower().isin(B.RAT_RESULTS)
     first = ins.sort_values("date").drop_duplicates(["prop", "year"])
     g = first.groupby(["nta", "year"])["rat"].agg(["size", "sum"])
     n = g["size"].unstack(fill_value=0).reindex(index=names, columns=YEARS, fill_value=0)

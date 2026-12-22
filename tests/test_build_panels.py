@@ -49,13 +49,13 @@ def test_build_panels_small(tmp_path, monkeypatch):
         dict(INSPECTION_TYPE="Initial", BBL="1020870001", BIN="1000001", LATITUDE="40.825", LONGITUDE="-73.945",
              INSPECTION_DATE="06/05/2025 10:00:00 AM", RESULT="Passed"),
         dict(INSPECTION_TYPE="Initial", BBL="1020870001", BIN="1000001", LATITUDE="40.825", LONGITUDE="-73.945",
-             INSPECTION_DATE="08/05/2025 10:00:00 AM", RESULT="Rat Activity"),
+             INSPECTION_DATE="08/05/2025 10:00:00 AM", RESULT="Failed for Rat Activity"),
         # compliance visit never counts
         dict(INSPECTION_TYPE="Compliance", BBL="1020870002", BIN="", LATITUDE="40.825", LONGITUDE="-73.945",
-             INSPECTION_DATE="06/06/2025 10:00:00 AM", RESULT="Rat Activity"),
+             INSPECTION_DATE="06/06/2025 10:00:00 AM", RESULT="Failed for Rat Activity"),
         # property B: no coords, placed via PLUTO
         dict(INSPECTION_TYPE="INITIAL", BBL="1020870003", BIN="", LATITUDE="", LONGITUDE="",
-             INSPECTION_DATE="06/07/2025 10:00:00 AM", RESULT="Rat Activity"),
+             INSPECTION_DATE="06/07/2025 10:00:00 AM", RESULT="Failed for Rat Activity"),
     ])
     ins.to_csv(raw / "inspections.csv", index=False)
     pd.DataFrame([dict(bbl="1020870003", latitude="40.826", longitude="-73.946", unitsres="40")]).to_csv(
