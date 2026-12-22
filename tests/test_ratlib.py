@@ -91,14 +91,14 @@ def test_binomial_did():
     for d in ["MN09"] + [f"D{i}" for i in range(12)]:
         base = rng.uniform(-1.2, -0.6)
         for i, p in enumerate(q):
-            n = 200
+            n = 2000
             logit = base + (np.log(0.6) if d == "MN09" and p >= pd.Period("2025-06", "M") else 0)
             rows.append({"district": d, "period": p, "n": n, "y": rng.binomial(n, 1 / (1 + np.exp(-logit)))})
     long = pd.DataFrame(rows)
     pre = pd.PeriodIndex([p for p in q if p <= pd.Period("2024-06", "M")], freq="M")
     post = pd.PeriodIndex([p for p in q if p >= pd.Period("2025-06", "M")], freq="M")
     b = R.did_beta(long, "MN09", [f"D{i}" for i in range(12)], pre, post, family="binomial")
-    assert abs(b - np.log(0.6)) < 0.2
+    assert abs(b - np.log(0.6)) < 0.15
 
 
 def test_synth_gap_recovers():
