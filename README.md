@@ -7,7 +7,7 @@ Did West Harlem's street trash bins cut rats more than would have happened anywa
 The study can only detect large effects: 311 reports would need to fall about 26% beyond similar districts for even a 50% chance of a clear result, and about 39% for an 80% chance. A modest real effect can't be ruled out.
 
 - [Write-up](docs/writeup.md): results, checks and limits
-- [Analysis plan](docs/analysis-plan.md), frozen at tag `plan-v3`, and the [deviations log](docs/deviations.md)
+- [Analysis plan](docs/analysis-plan.md), frozen at commit [`eee1eec`](https://github.com/amaisel/rats-vs-bins-nyc/commit/eee1eec0cefcc930b5b58f41559a022a11bd36f7) (called `plan-v3` in the docs), and the [deviations log](docs/deviations.md)
 - [Independent reviews](docs/reviews/) of the plan, results and write-up
 - `outputs/results.json`: every estimate. `review/`: the independent recomputation code.
 
