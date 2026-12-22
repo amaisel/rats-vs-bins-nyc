@@ -179,6 +179,12 @@ def main() -> None:
     s2q = pd.PeriodIndex(list(pd.period_range("2016-03", "2019-09", freq="M")[::3]) + list(pre_q), freq="M")
     res["O2_S2_long_pre"] = strip(D.run(o2, D.pool_o2(o2, s2q), s2q, post_q, "binomial", True))
     res["O2_S5_no_2017_RMZ_donors"] = strip(D.run(o2, D.pool_o2(o2, pre_q, rmz), pre_q, post_q, "binomial", True))
+    s3q = D.DER / "o2_quarterly_a6_s3.csv.gz"
+    if s3q.exists():
+        x = pd.read_csv(s3q)
+        x["period"] = pd.PeriodIndex(x["period"], freq="M")
+        res["O2_S3_no_hamilton_heights"] = strip(D.run(x[["district", "period", "y", "n"]], pool2, pre_q,
+                                                       post_q, "binomial", True))
     res["O2_vs_MN11_only"] = R.did_beta(o2, R.TREATED, ["MN11"], pre_q, post_q, "binomial")
 
     # ------------------------------------------------ classification (plan section 8)

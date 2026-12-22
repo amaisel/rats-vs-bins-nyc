@@ -76,10 +76,22 @@ def field_district(cb: pd.Series) -> pd.Series:
     return res.where(code.notna() & n.notna() & (n <= 18))
 
 
-def main() -> None:
+def drop_s3(district: pd.Series, lat: pd.Series, lon: pd.Series, poly) -> pd.Series:
+    """Sensitivity S3: points of MN09 inside the Hamilton Heights polygon get no district."""
+    la = pd.to_numeric(lat, errors="coerce").to_numpy()
+    lo = pd.to_numeric(lon, errors="coerce").to_numpy()
+    inside = np.zeros(len(la), dtype=bool)
+    ok = ~(np.isnan(la) | np.isnan(lo))
+    inside[ok] = shapely.contains_xy(poly, lo[ok], la[ok])
+    return district.where(~((district == R.TREATED).to_numpy() & inside))
+
+
+def main(s3: bool = False) -> None:
     DER.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     names, geoms = load_districts()
+    sfx = "_s3" if s3 else ""
+    poly = shape(json.loads((ROOT / "data/s3_polygon.geojson").read_text())["features"][0]["geometry"]) if s3 else None
     checks: dict = {"n_districts": len(names)}
     unplaced = []
 
@@ -93,6 +105,8 @@ def main() -> None:
     sr["period"] = sr["created"].dt.to_period("M")
     sr["day"] = sr["created"].dt.date
     sr["district"] = assign(sr["latitude"], sr["longitude"], names, geoms)
+    if s3:
+        sr["district"] = drop_s3(sr["district"], sr["latitude"], sr["longitude"], poly)
     sr["district_field"] = field_district(sr["community_board"])
     sr["year"] = sr["created"].dt.year
     unplaced.append(sr.groupby("year")["district"].apply(lambda s: s.isna().mean()).rename("sr311_rodent"))
@@ -125,11 +139,12 @@ def main() -> None:
     months = pd.period_range(sr["period"].min(), sr["period"].max(), freq="M")
     full = pd.MultiIndex.from_product([names, months], names=["district", "period"])
     o1 = pd.concat(parts, axis=1).reindex(full, fill_value=0).fillna(0).astype(int).reset_index()
-    o1.to_csv(DER / "o1_monthly.csv.gz", index=False)
+    o1.to_csv(DER / f"o1_monthly{sfx}.csv.gz", index=False)
     checks["sr311_period_range"] = [str(months[0]), str(months[-1])]
 
     # ------------------------------------------------------------ negative controls
-    nc = read("sr311_negcontrols.csv")
+    nc = read("sr311_negcontrols.csv") if not s3 else pd.DataFrame(
+        columns=["community_board", "month", "complaint_type", "n"])
     nc["district"] = field_district(nc["community_board"])
     nc["period"] = pd.to_datetime(nc["month"], errors="coerce").dt.to_period("M")
     nc["n"] = pd.to_numeric(nc["n"], errors="coerce").fillna(0).astype(int)
@@ -137,7 +152,8 @@ def main() -> None:
     ncw = nc.pivot_table(index=["district", "period"], columns="complaint_type", values="n",
                          aggfunc="sum", fill_value=0)
     ncw = ncw.rename(columns={"Noise - Residential": "noise_res", "HEAT/HOT WATER": "heat"})
-    ncw.reindex(full, fill_value=0).reset_index().to_csv(DER / "negcontrols_monthly.csv.gz", index=False)
+    if not s3:
+        ncw.reindex(full, fill_value=0).reset_index().to_csv(DER / "negcontrols_monthly.csv.gz", index=False)
 
     # ------------------------------------------------------------ inspections
     ins = read("inspections.csv")
@@ -158,6 +174,8 @@ def main() -> None:
     lat[miss] = pd.to_numeric(ins.loc[miss, "bbl10"].map(pl["latitude"]), errors="coerce")
     lon[miss] = pd.to_numeric(ins.loc[miss, "bbl10"].map(pl["longitude"]), errors="coerce")
     ins["district"] = assign(lat, lon, names, geoms)
+    if s3:
+        ins["district"] = drop_s3(ins["district"], lat, lon, poly)
     ins["year"] = ins["date"].dt.year
     unplaced.append(ins.groupby("year")["district"].apply(lambda s: s.isna().mean()).rename("inspections"))
     ins = ins[ins["district"].notna()].copy()
@@ -178,12 +196,14 @@ def main() -> None:
         qs = pd.PeriodIndex(sorted(first["q"].unique()), freq="M")
         g = g.reindex(pd.MultiIndex.from_product([names, qs], names=["district", "q"]), fill_value=0)
         g = g.reset_index().rename(columns={"q": "period"})
-        g.to_csv(DER / f"o2_quarterly_a{anchor}.csv.gz", index=False)
+        g.to_csv(DER / f"o2_quarterly_a{anchor}{sfx}.csv.gz", index=False)
 
+    if s3:
+        return
     pd.concat(unplaced, axis=1).to_csv(DER / "rows_unplaced.csv")
     (OUT / "data_checks.json").write_text(json.dumps(checks, indent=2, default=str))
     print(json.dumps({k: v for k, v in checks.items() if not isinstance(v, dict)}, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    main(s3="--s3" in sys.argv)
