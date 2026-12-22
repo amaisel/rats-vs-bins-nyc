@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import datetime as dt
 import io
 import json
@@ -39,6 +40,8 @@ def get(url: str, params: dict[str, str], tries: int = 5) -> requests.Response:
             r = requests.get(url, params=params, timeout=300)
             if r.status_code == 200:
                 return r
+            if 400 <= r.status_code < 500 and r.status_code != 429:
+                raise RuntimeError(f"HTTP {r.status_code} for {url} {params}: {r.text[:500]}")
             print(f"HTTP {r.status_code} for {url}: {r.text[:200]}", file=sys.stderr)
         except requests.RequestException as e:  # network blip
             print(f"error {e!r}", file=sys.stderr)
@@ -55,7 +58,12 @@ def rows_updated_at(dataset: str) -> str | None:
 def paged_csv(dataset: str, params: dict[str, str], out: pathlib.Path, order: str = ":id",
               append: bool = False) -> int:
     url = f"{BASE}/resource/{dataset}.csv"
-    header = next(csv.reader(out.open())) if append else None
+    header = None
+    if append:
+        with out.open() as fh0:
+            header = next(csv.reader(fh0), None)
+        if header is None:
+            raise RuntimeError(f"{out} has no header; the first download returned nothing")
     n, offset = 0, 0
     header_written = append
     with out.open("a" if append else "w", newline="") as fh:
@@ -63,13 +71,15 @@ def paged_csv(dataset: str, params: dict[str, str], out: pathlib.Path, order: st
         while True:
             p = dict(params, **{"$limit": str(PAGE), "$offset": str(offset), "$order": order})
             rows = list(csv.reader(io.StringIO(get(url, p).text)))
-            if not rows or len(rows) == 1:
+            if not rows:
                 break
             if not header_written:
                 w.writerow(rows[0])
                 header_written = True
             elif append and offset == 0 and rows[0] != header:
                 raise RuntimeError(f"column mismatch: {rows[0]} vs {header}")
+            if len(rows) == 1:
+                break
             w.writerows(rows[1:])
             n += len(rows) - 1
             offset += PAGE
@@ -94,23 +104,25 @@ def main() -> None:
                  "open_data_channel_type")
     q = {"$select": sr_fields, "$where": f"complaint_type='Rodent' AND created_date >= {since}"}
     f = out / "sr311_rodent.csv"
+    before = {d: rows_updated_at(d) for d in (SR311_OLD, SR311)}
     n_old = paged_csv(SR311_OLD, q, f)
     n_new = paged_csv(SR311, q, f, append=True)
     manifest["files"]["sr311_rodent.csv"] = {
         "datasets": {SR311_OLD: {"rows": n_old, "rowsUpdatedAt": rows_updated_at(SR311_OLD)},
                      SR311: {"rows": n_new, "rowsUpdatedAt": rows_updated_at(SR311)}},
-        "query": q}
+        "rowsUpdatedAt_before": before, "query": q}
 
     q = {
         "$select": "community_board, date_trunc_ym(created_date) AS month, complaint_type, count(*) AS n",
         "$where": f"complaint_type in('Noise - Residential','HEAT/HOT WATER') AND created_date >= {since}",
-        "$group": "community_board, month, complaint_type",
+        "$group": "community_board, date_trunc_ym(created_date), complaint_type",
     }
-    order = "community_board, month, complaint_type"
+    order = "community_board, date_trunc_ym(created_date), complaint_type"
     f = out / "sr311_negcontrols.csv"
     n_old = paged_csv(SR311_OLD, q, f, order=order)
     n_new = paged_csv(SR311, q, f, order=order, append=True)
-    manifest["files"]["sr311_negcontrols.csv"] = {"datasets": {SR311_OLD: n_old, SR311: n_new}, "query": q}
+    manifest["files"]["sr311_negcontrols.csv"] = {"datasets": {SR311_OLD: n_old, SR311: n_new}, "query": q,
+                                                  "rowsUpdatedAt_after": {d: rows_updated_at(d) for d in (SR311_OLD, SR311)}}
 
     q = {"$where": f"inspection_date >= {since}"}
     manifest["files"]["inspections.csv"] = {
@@ -126,6 +138,12 @@ def main() -> None:
         (out / name).write_bytes(r.content)
         manifest["files"][name] = {"dataset": ds, "features": len(r.json().get("features", []))}
 
+    for name, meta in manifest["files"].items():
+        meta["sha256"] = hashlib.sha256((out / name).read_bytes()).hexdigest()
+    with (out / "sr311_rodent.csv").open() as fh:
+        r = csv.DictReader(fh)
+        dates = [row["created_date"] for row in r if row["created_date"]]
+    manifest["files"]["sr311_rodent.csv"]["created_date_range"] = [min(dates), max(dates)] if dates else None
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=2))
     print(json.dumps(manifest, indent=2))
 
