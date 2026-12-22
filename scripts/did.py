@@ -82,6 +82,14 @@ def main() -> None:
         m = R.choose_matched(D.wide_of(lng, False), R.TREATED, pool, pre, "count")
         fakes[s] = R.did_beta(lng, R.TREATED, m, pre, post, "poisson")
     res["O1_fake_dates_beta"] = fakes
+    s5f = {}
+    for s in ["2018-01", "2019-01"]:
+        pre, post = D.windows(s, False)
+        lng = o1[o1["period"] <= post.max()]
+        pool = D.pool_o1(lng, pre, tuple(D.RMZ2017_FALLBACK))
+        m = R.choose_matched(D.wide_of(lng, False), R.TREATED, pool, pre, "count")
+        s5f[s] = R.did_beta(lng, R.TREATED, m, pre, post, "poisson")
+    res["O1_S5_fake_dates_beta_no_2017_RMZ_donors"] = s5f
     # negative controls
     agree = json.loads((OUT / "data_checks.json").read_text())["field_polygon_agreement"]
     ok = {d for d, v in agree.items() if v >= 0.95}
@@ -172,6 +180,14 @@ def main() -> None:
         m = R.choose_matched(D.wide_of(lng, True), R.TREATED, pool, pre, "share")
         fakes2[s] = R.did_beta(lng, R.TREATED, m, pre, post, "binomial")
     res["O2_fake_dates_beta"] = fakes2
+    s5f2 = {}
+    for s in ["2018-01", "2019-01"]:
+        pre, post = D.windows(s, True)
+        lng = o2c[o2c["period"] <= post.max()]
+        pool = D.pool_o2(lng, pre, tuple(D.RMZ2017_FALLBACK))
+        m = R.choose_matched(D.wide_of(lng, True), R.TREATED, pool, pre, "share")
+        s5f2[s] = R.did_beta(lng, R.TREATED, m, pre, post, "binomial")
+    res["O2_S5_fake_dates_beta_no_2017_RMZ_donors"] = s5f2
     res["O2_all_donors"] = D.run_all_donors(o2, pool2, pre_q, post_q, "binomial")
     res["O2_synth"] = D.run_synth(o2, pool2, pre_q, post_q, True)
     s1q = pd.period_range("2022-06", "2024-12", freq="M")[::3]

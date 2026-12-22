@@ -26,11 +26,11 @@ def normalize_address(addr: object) -> str:
     no leading zeros on house numbers. Returns '' for missing input."""
     if addr is None or (isinstance(addr, float) and np.isnan(addr)):
         return ""
-    s = re.sub(r"[^\w\s-]", " ", str(addr).upper())
+    s = re.sub(r"[^\w\s]", " ", str(addr).upper())
     s = re.sub(r"\s+", " ", s).strip()
     words = [_SUFFIX.get(w, w) for w in s.split(" ")] if s else []
-    if words and re.fullmatch(r"\d+(-\d+)?", words[0]):
-        words[0] = "-".join(p.lstrip("0") or "0" for p in words[0].split("-"))
+    if words and re.fullmatch(r"\d+", words[0]):
+        words[0] = words[0].lstrip("0") or "0"
     return " ".join(words)
 
 
@@ -133,7 +133,7 @@ def did_beta_se(long: pd.DataFrame, target: str, controls: list[str], pre: pd.Pe
         res = sm.GLM(df["y"].values, X.values, family=sm.families.Poisson()).fit(scale="X2")
     else:
         endog = np.column_stack([df["y"].values, (df["n"] - df["y"]).values])
-        res = sm.GLM(endog, X.values, family=sm.families.Binomial()).fit(scale="X2")
+        res = sm.GLM(endog, X.values, family=sm.families.Binomial()).fit()
     return float(res.params[-1]), float(res.bse[-1])
 
 

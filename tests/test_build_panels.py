@@ -46,15 +46,15 @@ def test_build_panels_small(tmp_path, monkeypatch):
                        complaint_type="Noise - Residential", n=5)]).to_csv(raw / "sr311_negcontrols.csv", index=False)
     ins = pd.DataFrame([
         # property A: two initial inspections in Jun-Aug 2025 quarter; first passed, second rat activity
-        dict(INSPECTION_TYPE="Initial", BBL="1020870001", BIN="1000001", LATITUDE="40.825", LONGITUDE="-73.945",
+        dict(JOB_ID="J1", INSPECTION_TYPE="Initial", BBL="1020870001", BIN="1000001", LATITUDE="40.825", LONGITUDE="-73.945",
              INSPECTION_DATE="06/05/2025 10:00:00 AM", RESULT="Passed"),
-        dict(INSPECTION_TYPE="Initial", BBL="1020870001", BIN="1000001", LATITUDE="40.825", LONGITUDE="-73.945",
+        dict(JOB_ID="J1", INSPECTION_TYPE="Initial", BBL="1020870001", BIN="1000001", LATITUDE="40.825", LONGITUDE="-73.945",
              INSPECTION_DATE="08/05/2025 10:00:00 AM", RESULT="Failed for Rat Activity"),
         # compliance visit never counts
-        dict(INSPECTION_TYPE="Compliance", BBL="1020870002", BIN="", LATITUDE="40.825", LONGITUDE="-73.945",
+        dict(JOB_ID="J1", INSPECTION_TYPE="Compliance", BBL="1020870002", BIN="", LATITUDE="40.825", LONGITUDE="-73.945",
              INSPECTION_DATE="06/06/2025 10:00:00 AM", RESULT="Failed for Rat Activity"),
         # property B: no coords, placed via PLUTO
-        dict(INSPECTION_TYPE="INITIAL", BBL="1020870003", BIN="", LATITUDE="", LONGITUDE="",
+        dict(JOB_ID="J1", INSPECTION_TYPE="INITIAL", BBL="1020870003", BIN="", LATITUDE="", LONGITUDE="",
              INSPECTION_DATE="06/07/2025 10:00:00 AM", RESULT="Failed for Rat Activity"),
     ])
     ins.to_csv(raw / "inspections.csv", index=False)

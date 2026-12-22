@@ -13,7 +13,7 @@ def test_normalize_address():
     assert R.normalize_address("525  W. 147TH ST") == "525 W 147TH ST"
     assert R.normalize_address(None) == ""
     assert R.normalize_address(float("nan")) == ""
-    assert R.normalize_address("12-04 Amsterdam Avenue") == "12-4 AMSTERDAM AVE"
+    assert R.normalize_address("12-04 Amsterdam Avenue") == "12 04 AMSTERDAM AVE"
 
 
 def test_location_key_fallback():

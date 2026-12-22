@@ -193,7 +193,7 @@ def main(s3: bool = False) -> None:
     init["month"] = init["date"].dt.to_period("M")
     for anchor in (6, 1):
         init["q"] = R.quarter_start(init["month"].reset_index(drop=True), anchor).values
-        first = init.sort_values("date").drop_duplicates(["prop", "q"])
+        first = init.sort_values(["date", "result", "job_id"], kind="mergesort").drop_duplicates(["prop", "q"])
         g = first.groupby(["district", "q"]).agg(n=("rat", "size"), y=("rat", "sum"))
         qs = pd.PeriodIndex(sorted(first["q"].unique()), freq="M")
         g = g.reindex(pd.MultiIndex.from_product([names, qs], names=["district", "q"]), fill_value=0)

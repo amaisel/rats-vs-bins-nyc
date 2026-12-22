@@ -165,7 +165,7 @@ def main() -> None:
                            pd.to_numeric(ins["longitude"]).round(5).astype(str))
     ins["year"] = ins["date"].dt.year
     ins["rat"] = ins["result"].fillna("").str.strip().str.lower().isin(B.RAT_RESULTS)
-    first = ins.sort_values("date").drop_duplicates(["prop", "year"])
+    first = ins.sort_values(["date", "result", "job_id"], kind="mergesort").drop_duplicates(["prop", "year"])
     g = first.groupby(["nta", "year"])["rat"].agg(["size", "sum"])
     n = g["size"].unstack(fill_value=0).reindex(index=names, columns=YEARS, fill_value=0)
     y = g["sum"].unstack(fill_value=0).reindex(index=names, columns=YEARS, fill_value=0)
@@ -249,7 +249,8 @@ def main() -> None:
     norm2 = LogNorm(float(np.percentile(vals, 2)), float(np.percentile(vals, 98)))
     for ax, yr in zip(axes.flat, YEARS):
         pc = draw(ax, geoms, rate311[yr].clip(lower=norm2.vmin).values, "viridis_r", norm2,
-                  hatched=(units < 200).values, title=f"{yr}{' (partial)' if yr == 2026 else ''}")
+                  hatched=(units < 200).values,
+                  title=f"{yr}{' (partial)' if yr == 2026 else ''}{' (COVID)' if yr == 2020 else ''}")
     fig.colorbar(pc, ax=axes, shrink=0.5, label="Rat sightings to 311 per 1,000 homes (deduplicated)")
     fig.suptitle("311 rat sightings by neighbourhood. Hatched: fewer than 200 homes. DRAFT")
     fig.savefig(OUT / "rat311_by_year.png", dpi=110)
@@ -260,7 +261,8 @@ def main() -> None:
     draw(axes[0], geoms, np.clip(lr311, -1, 1), "RdBu_r", nrm, highlight=hl311,
          title=f"311 rat sightings, 2024-25 vs 2018-19 (log ratio)\noutlined: {hl311.sum()} pass FDR 10%")
     draw(axes[1], geoms, np.clip(lr_ins, -1, 1), "RdBu_r", nrm, hatched=np.isnan(lr_ins), highlight=hl_ins,
-         title=f"Inspection rat-activity share, 2024-25 vs 2018-19 (log ratio)\noutlined: {hl_ins.sum()} pass FDR 10%")
+         title=f"Inspection rat-activity share, 2024-25 vs 2018-19 (log ratio)\noutlined: {hl_ins.sum()} pass FDR 10%;"
+               " mostly the citywide rise")
     draw(axes[2], geoms, np.clip(lr_ins_rel, -1, 1), "RdBu_r", nrm, hatched=np.isnan(lr_ins_rel),
          title="Inspection share change minus its borough's change\n(added; descriptive, no test)")
     fig.suptitle("Red = more rat signal, blue = less. Citywide, the inspection failure share rose from about 10% "
