@@ -201,6 +201,10 @@ def main() -> None:
         x["period"] = pd.PeriodIndex(x["period"], freq="M")
         res["O2_S3_no_hamilton_heights"] = strip(D.run(x[["district", "period", "y", "n"]], pool2, pre_q,
                                                        post_q, "binomial", True))
+    # Planned secondary: properties with active rat signs (count). Lots per district are constant,
+    # so a per-1,000-lots rate is absorbed by the district fixed effect.
+    cnt = o2[["district", "period", "y"]]
+    res["O2_secondary_rat_activity_property_count"] = strip(D.run(cnt, pool2, pre_q, post_q, "poisson", False))
     res["O2_vs_MN11_only"] = R.did_beta(o2, R.TREATED, ["MN11"], pre_q, post_q, "binomial")
 
     # ------------------------------------------------ classification (plan section 8)
