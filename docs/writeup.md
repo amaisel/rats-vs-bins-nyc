@@ -1,6 +1,6 @@
 # Did West Harlem's street bins cut rats? (draft write-up, not for publishing)
 
-Data frozen 2026-12-22 (data/raw/MANIFEST.json). Plan: docs/analysis-plan.md, tag plan-v3, written and reviewed three times before any data was downloaded. Deviations: docs/deviations.md. Independent recomputation: docs/reviews/results-review.md.
+Data frozen 2026-12-22 (data/raw/MANIFEST.json). Plan: docs/analysis-plan.md, tag plan-v3, written and reviewed three times before any data was downloaded for this study (earlier work had already downloaded and looked at some of it; see the README). Deviations: docs/deviations.md. Independent recomputation: docs/reviews/results-review.md.
 
 This is not a blind analysis: Alex had already seen raw West Harlem numbers in an earlier project, and DSNY's published 23% drop was known to everyone.
 
