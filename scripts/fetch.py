@@ -96,16 +96,7 @@ def paged_csv(dataset: str, params: dict[str, str], out: pathlib.Path, order: st
     return n
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="data/raw")
-    ap.add_argument("--since", default="2015-01-01")
-    a = ap.parse_args()
-    out = pathlib.Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
-    since = f"'{a.since}T00:00:00'"
-    manifest: dict = {"downloaded_at": dt.datetime.now(dt.timezone.utc).isoformat(), "files": {}}
-
+def _fetch_rodent(out: pathlib.Path, since: str, manifest: dict) -> None:
     sr_fields = ("unique_key,created_date,complaint_type,descriptor,incident_address,incident_zip,"
                  "community_board,borough,latitude,longitude,status,resolution_description,"
                  "open_data_channel_type")
@@ -122,17 +113,44 @@ def main() -> None:
                      SR311: {"rows": n_new, "rowsUpdatedAt": rows_updated_at(SR311)}},
         "rowsUpdatedAt_before": before, "query": q}
 
-    q = {
-        "$select": "community_board, date_trunc_ym(created_date) AS month, complaint_type, count(*) AS n",
-        "$where": f"complaint_type in('Noise - Residential','HEAT/HOT WATER') AND created_date >= {since}",
-        "$group": "community_board, date_trunc_ym(created_date), complaint_type",
-    }
-    order = "community_board, date_trunc_ym(created_date), complaint_type"
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="data/raw")
+    ap.add_argument("--since", default="2015-01-01")
+    ap.add_argument("--skip-rodent", action="store_true", help="reuse an existing sr311_rodent.csv")
+    a = ap.parse_args()
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    since = f"'{a.since}T00:00:00'"
+    manifest: dict = {"downloaded_at": dt.datetime.now(dt.timezone.utc).isoformat(), "files": {}}
+
+    ap_skip = a.skip_rodent
+    if ap_skip and (out / "sr311_rodent.csv").exists():
+        manifest["files"]["sr311_rodent.csv"] = {
+            "note": "downloaded at the start of an earlier run of this script, which failed later",
+            "server_count_now": {d: row_count(d, f"complaint_type='Rodent' AND created_date >= {since}")
+                                 for d in (SR311_OLD, SR311)},
+            "rowsUpdatedAt_now": {d: rows_updated_at(d) for d in (SR311_OLD, SR311)}}
+    else:
+        _fetch_rodent(out, since, manifest)
+
+    # Negative controls are used only in the real design (pre-period from June 2022), so they come
+    # from the 2020-present dataset only, one request per year (whole-period grouped queries time out).
     f = out / "sr311_negcontrols.csv"
-    n_old = paged_csv(SR311_OLD, q, f, order=order)
-    n_new = paged_csv(SR311, q, f, order=order, append=True)
-    manifest["files"]["sr311_negcontrols.csv"] = {"datasets": {SR311_OLD: n_old, SR311: n_new}, "query": q,
-                                                  "rowsUpdatedAt_after": {d: rows_updated_at(d) for d in (SR311_OLD, SR311)}}
+    total, first = 0, True
+    for yr in range(2021, dt.date.today().year + 1):
+        q = {
+            "$select": "community_board, date_trunc_ym(created_date) AS month, complaint_type, count(*) AS n",
+            "$where": (f"complaint_type in('Noise - Residential','HEAT/HOT WATER') AND "
+                       f"created_date >= '{yr}-01-01T00:00:00' AND created_date < '{yr + 1}-01-01T00:00:00'"),
+            "$group": "community_board, date_trunc_ym(created_date), complaint_type",
+        }
+        total += paged_csv(SR311, q, f, order="community_board, date_trunc_ym(created_date), complaint_type",
+                           append=not first)
+        first = False
+    manifest["files"]["sr311_negcontrols.csv"] = {"dataset": SR311, "years": "2021 onward", "rows": total,
+                                                  "rowsUpdatedAt": rows_updated_at(SR311)}
 
     q = {"$select": "job_id,inspection_type,inspection_date,result,bbl,bin,boro_code,block,lot,"
                     "house_number,street_name,zip_code,borough,latitude,longitude,community_board,nta",
