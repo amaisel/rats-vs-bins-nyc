@@ -157,6 +157,12 @@ def main() -> None:
     manifest["files"]["sr311_rodent.csv"]["created_date_range"] = {
         "2010_2019_file_part": [min(old), max(old)] if old else None,
         "2020_present_file_part": [min(new), max(new)] if new else None}
+    # Compress the large CSVs to save space in the shared folder (sha256 above is of the plain file).
+    import gzip, shutil
+    for name in ("sr311_rodent.csv", "inspections.csv", "pluto.csv"):
+        with (out / name).open("rb") as src, gzip.open(out / (name + ".gz"), "wb") as dst:
+            shutil.copyfileobj(src, dst)
+        (out / name).unlink()
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=2))
     print(json.dumps(manifest, indent=2))
 
