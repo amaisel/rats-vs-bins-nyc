@@ -30,7 +30,8 @@ INSPECT = "p937-wjvj"        # DOHMH Rodent Inspection
 CD_BOUNDS = "jp9i-3b7y"      # Community Districts (NYC Planning) - verify
 NTA2020 = "9nt8-h7nd"        # 2020 Neighborhood Tabulation Areas - verify
 PLUTO = "64uk-42ks"          # Primary Land Use Tax Lot Output - verify
-# 2020 Census population by NTA: look up the NYC Planning table on first run and
+# Still to add on first run (record ids in docs/deviations.md): DOHMH 2017 Rat
+# Mitigation Zone boundaries (plan S5). 2020 Census population by NTA: look up the NYC Planning table on first run and
 # record its id and URL in docs/deviations.md (plan section 3, item 4).
 
 
@@ -53,6 +54,11 @@ def rows_updated_at(dataset: str) -> str | None:
     r = get(f"{BASE}/api/views/{dataset}.json", {})
     t = r.json().get("rowsUpdatedAt")
     return dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat() if t else None
+
+
+def row_count(dataset: str, where: str) -> int:
+    r = get(f"{BASE}/resource/{dataset}.json", {"$select": "count(*) AS n", "$where": where})
+    return int(r.json()[0]["n"])
 
 
 def paged_csv(dataset: str, params: dict[str, str], out: pathlib.Path, order: str = ":id",
@@ -105,9 +111,12 @@ def main() -> None:
     q = {"$select": sr_fields, "$where": f"complaint_type='Rodent' AND created_date >= {since}"}
     f = out / "sr311_rodent.csv"
     before = {d: rows_updated_at(d) for d in (SR311_OLD, SR311)}
+    count_before = {d: row_count(d, q["$where"]) for d in (SR311_OLD, SR311)}
     n_old = paged_csv(SR311_OLD, q, f)
     n_new = paged_csv(SR311, q, f, append=True)
     manifest["files"]["sr311_rodent.csv"] = {
+        "server_count_before": count_before,
+        "server_count_after": {d: row_count(d, q["$where"]) for d in (SR311_OLD, SR311)},
         "datasets": {SR311_OLD: {"rows": n_old, "rowsUpdatedAt": rows_updated_at(SR311_OLD)},
                      SR311: {"rows": n_new, "rowsUpdatedAt": rows_updated_at(SR311)}},
         "rowsUpdatedAt_before": before, "query": q}
@@ -125,7 +134,7 @@ def main() -> None:
                                                   "rowsUpdatedAt_after": {d: rows_updated_at(d) for d in (SR311_OLD, SR311)}}
 
     q = {"$where": f"inspection_date >= {since}"}
-    manifest["files"]["inspections.csv"] = {
+    manifest["files"]["inspections.csv"] = {"server_count": row_count(INSPECT, q["$where"]),
         "dataset": INSPECT, "query": q, "rowsUpdatedAt": rows_updated_at(INSPECT),
         "rows": paged_csv(INSPECT, q, out / "inspections.csv")}
 
@@ -143,7 +152,11 @@ def main() -> None:
     with (out / "sr311_rodent.csv").open() as fh:
         r = csv.DictReader(fh)
         dates = [row["created_date"] for row in r if row["created_date"]]
-    manifest["files"]["sr311_rodent.csv"]["created_date_range"] = [min(dates), max(dates)] if dates else None
+    old = [d for d in dates if d < "2020"]
+    new = [d for d in dates if d >= "2020"]
+    manifest["files"]["sr311_rodent.csv"]["created_date_range"] = {
+        "2010_2019_file_part": [min(old), max(old)] if old else None,
+        "2020_present_file_part": [min(new), max(new)] if new else None}
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=2))
     print(json.dumps(manifest, indent=2))
 
