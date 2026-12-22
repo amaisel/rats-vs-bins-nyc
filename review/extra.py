@@ -1,5 +1,5 @@
 import json, numpy as np, pandas as pd
-R = "/mnt/project-files/rats/"
+R = str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/"
 import sys; sys.path.insert(0, R + "review"); from rv_lib import *
 o2 = pd.read_csv(R + "review/rv_o2.csv"); p2 = pd.read_csv(R + "data/derived/o2_quarterly_a6.csv.gz")
 mg2 = o2.merge(p2, left_on=["district", "q"], right_on=["district", "period"], how="outer").fillna(0)

@@ -6,7 +6,7 @@ fewer than 30 inspected properties are hatched.
 311: deduplicated rat sightings per 1,000 residential units (PLUTO) -- see docs/deviations.md
 (2020 Census NTA population was not available from an allowed source).
 Change maps: 2018-2019 vs 2024-2025, log ratio, highlighted only if Benjamini-Hochberg at 10% FDR.
-Outputs: outputs/maps/*.png and outputs/maps/nta_*.csv
+Outputs: outputs/maps/drafts/*.png and outputs/maps/nta_*.csv
 """
 from __future__ import annotations
 
@@ -109,7 +109,7 @@ def draw(ax, geoms, values, cmap, norm, hatched=None, highlight=None, title=""):
 
 
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "drafts").mkdir(parents=True, exist_ok=True)
     names, geoms, meta = load_ntas()
     notes: dict = {"n_ntas": len(names)}
 
@@ -241,7 +241,7 @@ def main() -> None:
     fig.colorbar(pc, ax=axes, shrink=0.5, label="Share of inspected properties with active rat signs (shrunk)")
     fig.suptitle("Initial inspections: first per property per year. Hatched: fewer than 30 properties.\n"
                  "Rat Mitigation Zone sweeps make rates not fully comparable across areas and years. DRAFT")
-    fig.savefig(OUT / "inspections_by_year.png", dpi=110)
+    fig.savefig(OUT / "drafts/inspections_by_year.png", dpi=110)
     plt.close(fig)
 
     fig, axes = plt.subplots(3, 3, figsize=(13, 13))
@@ -253,7 +253,7 @@ def main() -> None:
                   title=f"{yr}{' (partial)' if yr == 2026 else ''}{' (COVID)' if yr == 2020 else ''}")
     fig.colorbar(pc, ax=axes, shrink=0.5, label="Rat sightings to 311 per 1,000 homes (deduplicated)")
     fig.suptitle("311 rat sightings by neighbourhood. Hatched: fewer than 200 homes. DRAFT")
-    fig.savefig(OUT / "rat311_by_year.png", dpi=110)
+    fig.savefig(OUT / "drafts/rat311_by_year.png", dpi=110)
     plt.close(fig)
 
     fig, axes = plt.subplots(1, 3, figsize=(20, 7))
@@ -267,7 +267,7 @@ def main() -> None:
          title="Inspection share change minus its borough's change\n(added; descriptive, no test)")
     fig.suptitle("Red = more rat signal, blue = less. Citywide, the inspection failure share rose from about 10% "
                  "to about 20%, which may reflect how inspections are targeted. DRAFT, not for publishing")
-    fig.savefig(OUT / "change_2018_19_vs_2024_25.png", dpi=110)
+    fig.savefig(OUT / "drafts/change_2018_19_vs_2024_25.png", dpi=110)
     plt.close(fig)
     (OUT / "map_notes.json").write_text(json.dumps(notes, indent=2))
     print(json.dumps(notes, indent=2))

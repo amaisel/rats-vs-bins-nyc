@@ -3,8 +3,8 @@ import json, re, sys
 import numpy as np, pandas as pd, shapely
 from shapely.geometry import shape
 
-RAW = "/mnt/project-files/rats/data/raw/"
-OUT = "/mnt/project-files/rats/review/"
+RAW = str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/" + "data/raw/"
+OUT = str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/" + "review/"
 BORO = {1: "MN", 2: "BX", 3: "BK", 4: "QN", 5: "SI"}
 
 gj = json.load(open(RAW + "community_districts.geojson"))

@@ -1,0 +1,30 @@
+{
+  "west_harlem": {
+    "jan_jul_2025": {
+      "MOBILE": 83,
+      "ONLINE": 124,
+      "PHONE": 101
+    },
+    "jan_jul_2026": {
+      "ONLINE": 126,
+      "PHONE": 76
+    },
+    "change_all": -0.344,
+    "change_without_app": -0.102
+  },
+  "city": {
+    "jan_jul_2025": {
+      "MOBILE": 3567,
+      "ONLINE": 4116,
+      "PHONE": 5140
+    },
+    "jan_jul_2026": {
+      "MOBILE": 68,
+      "ONLINE": 5196,
+      "PHONE": 4704,
+      "UNKNOWN": 1
+    },
+    "change_all": -0.223,
+    "change_without_app": 0.07
+  }
+}

@@ -1,5 +1,5 @@
 import sys, json, numpy as np, pandas as pd, statsmodels.api as sm
-R="/mnt/project-files/rats/"
+R=str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/"
 o2=pd.read_csv(R+"review/rv_o2.csv").rename(columns={"q":"per"})
 Q=lambda a,b:[str(p) for p in pd.period_range(a,b,freq="M")[::3]]
 pre,post=Q("2022-06","2024-06"),Q("2025-06","2026-03")

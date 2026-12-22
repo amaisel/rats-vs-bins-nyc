@@ -1,6 +1,6 @@
 """Reviewer's own matched DiD, matched-set rule, placebo inference (independent of project code)."""
 import json, numpy as np, pandas as pd, statsmodels.api as sm
-R = "/mnt/project-files/rats/"
+R = str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/"
 o1 = pd.read_csv(R + "review/rv_o1.csv"); o2 = pd.read_csv(R + "review/rv_o2.csv")
 
 M = lambda a, b: [str(p) for p in pd.period_range(a, b, freq='M')]

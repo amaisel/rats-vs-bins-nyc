@@ -4,7 +4,7 @@ reviewer's panels.py (inspection part); estimator/matching from rv_lib-style cod
 import json, numpy as np, pandas as pd, shapely, statsmodels.api as sm
 from shapely.geometry import shape
 
-R = "/mnt/project-files/rats/"; RAW = R + "data/raw/"
+R = str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/"; RAW = R + "data/raw/"
 BORO = {1: "MN", 2: "BX", 3: "BK", 4: "QN", 5: "SI"}
 gj = json.load(open(RAW + "community_districts.geojson"))
 dist = []
