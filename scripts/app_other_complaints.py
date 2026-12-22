@@ -1,5 +1,5 @@
 """Monthly 311 requests filed through the mobile app, rat complaints against other types, from the
-city's public API. Shows that the app kept working while its rodent complaints went missing."""
+city's public API. Shows that the app kept working while its rodent complaints stopped."""
 import json
 import pathlib
 import urllib.parse

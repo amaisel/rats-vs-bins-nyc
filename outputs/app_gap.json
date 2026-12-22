@@ -114,6 +114,11 @@
    ]
   }
  },
+ "web_substitution": {
+  "no trend": 0.21,
+  "same change as phone": 0.35,
+  "change in all reports, June to August 2025": 0.45
+ },
  "monthly_city": {
   "2024-06": {
    "all": 2394,

@@ -3,7 +3,7 @@
 What is mapped: different addresses that reported a rat sighting in a 12-month year, per 1,000 homes.
 Counting addresses, not calls, keeps one frequent caller from colouring a whole neighbourhood.
 Years run September to August and are named for the year they end in. The map stops at August 2025,
-because rat reports filed through the 311 app are missing from September 16, 2025 to July 28, 2026
+because the 311 app carried no rat reports from September 16, 2025 to July 28, 2026
 (scripts/app_gap.py). The line chart shows phone and web reports alone for that last year.
 
 Inputs: data/raw/sr311_rodent_to_2026-09.csv.gz, data/raw/nta2020.geojson, and homes per
@@ -87,7 +87,7 @@ def figure(geoms, city, phone_web, up, down, path) -> None:
     ax.plot(YEARS, city.values / 1000, color=BLUE, lw=2, marker="o", ms=6)
     ax.plot(phone_web.index, phone_web.values / 1000, color="#1baf7a", lw=2, marker="o", ms=6)
     ax.axvspan(2025.5, 2026.5, color=GREY, lw=0)
-    ax.text(2026, city.max() / 1000 * 1.12, "311 app rat reports\nmissing", ha="center", va="center", fontsize=9, color=ink2)
+    ax.text(2026, city.max() / 1000 * 1.12, "No 311 app reports\nfor most of the year", ha="center", va="center", fontsize=9, color=ink2)
     ax.annotate(f"{phone_web[2026] / 1000:.1f}k", (2026, phone_web[2026] / 1000), xytext=(0, 9), textcoords="offset points", ha="center", color=ink, fontsize=10)
     ax.text(2019, city[2019] / 1000 + 1.6, "All reports", ha="center", color=ink2, fontsize=9.5)
     ax.text(2019, phone_web[2019] / 1000 - 4.2, "Phone and web only", ha="center", color=ink2, fontsize=9.5)

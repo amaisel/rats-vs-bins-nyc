@@ -2,7 +2,7 @@
 
 Clean: fake waves starting January 2018, July 2018 and January 2019 (data through December 2019).
 Recent: September 2023, March 2024 and September 2024 (data through August 2025, the last month
-before 311 app reports went missing), a noisier period.
+before the 311 app stopped carrying rat reports), a noisier period.
 West Harlem and the seven expansion districts are left out of both the fake sets and the donors.
 `later rollout` also removes 13 random districts from the pool, standing in for the districts that
 will start getting bins in 2028 (51 districts over 2028-2031). `full rule` gives the chance of passing

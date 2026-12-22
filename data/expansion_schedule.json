@@ -1,5 +1,5 @@
 {
- "note": "Rules: docs/expansion-plan.md section 3. planned_start is what the rule gives if the city never announces completion. Fill in start, later and excluded_months from official city pages, and commit each before downloading any later rat data.",
+ "note": "Rules: docs/expansion-plan.md section 3. planned_start is what the rule gives if the city never announces completion. Fill in start and later from official city pages, and commit them before downloading any later rat data. Fill in excluded_months from the citywide channel check in section 4, and commit it before computing any result.",
  "BK02": {
   "wave": 1,
   "planned_start": "2027-01",

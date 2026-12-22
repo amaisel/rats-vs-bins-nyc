@@ -64,7 +64,7 @@ def main() -> None:
     adj = {a: sorted(b for b, gb in zip(names, ft) if b != a and ga.intersects(gb)) for a, ga in zip(names, ft)}
     E.ADJ.write_text(json.dumps(adj, indent=1))
     (E.ROOT / "outputs/expansion_panel_manifest.json").write_text(json.dumps({
-        "source": a.src.name,
+        "built": str(pd.Timestamp.today().date()), "source": a.src.name,
         "source_sha256": hashlib.sha256(a.src.read_bytes()).hexdigest(),
         "last_month": str(p["period"].max()),
         "queries": "76ig-c548 (2015-2019) and erm2-nwe9 (2020 on), complaint_type = 'Rodent'",

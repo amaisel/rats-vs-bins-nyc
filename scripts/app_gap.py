@@ -1,4 +1,4 @@
-"""311 rat reports filed through the mobile app are missing from September 16, 2025 to July 28, 2026.
+"""No 311 rat reports came through the mobile app from September 16, 2025 to July 28, 2026 (deviation 14).
 
 Added 2026-12-22, after the West Harlem results were known (docs/deviations.md, entry 12). Measures
 the gap, what it does to year-over-year comparisons, and whether it changes the West Harlem estimate.
@@ -19,7 +19,7 @@ import build_panels as B  # noqa: E402
 import design as D  # noqa: E402
 import ratlib as R  # noqa: E402
 
-GAP = pd.period_range("2025-09", "2026-07", freq="M")  # months with any missing app reports
+GAP = pd.period_range("2025-09", "2026-07", freq="M")  # months with any days of no app reports
 FULL_GAP = pd.period_range("2025-10", "2026-06", freq="M")  # months with none at all
 
 
@@ -89,6 +89,14 @@ def main() -> None:
         long = p.assign(y=p[col])[["district", "period", "y"]]
         r = D.run(long, D.pool_o1(long, pre), pre, months, "poisson", False)
         out["west_harlem"][label] = {k: r[k] for k in ("effect", "range90", "p_one_sided", "n_placebos", "matched")}
+    # how much of the lost app volume went to the website, October to June against a year earlier
+    rat = sr[sr["descriptor"].fillna("").str.strip().str.lower() == "rat sighting"]
+    n = lambda ch, m: int(((rat["open_data_channel_type"] == ch) & rat["period"].isin(m)).sum())
+    ago, summer = FULL_GAP - 12, pd.period_range("2025-06", "2025-08", freq="M")
+    web, app0, web0 = n("ONLINE", FULL_GAP), n("MOBILE", ago), n("ONLINE", ago)
+    trends = {"no trend": 1.0, "same change as phone": n("PHONE", FULL_GAP) / n("PHONE", ago),
+              "change in all reports, June to August 2025": sum(n(c, summer) for c in ("ONLINE", "PHONE", "MOBILE")) / sum(n(c, summer - 12) for c in ("ONLINE", "PHONE", "MOBILE"))}
+    out["web_substitution"] = {k: round((web - web0 * t) / (app0 * t), 2) for k, t in trends.items()}
     out["monthly_city"] = {str(k): v for k, v in city.loc["2024-06":].to_dict(orient="index").items()}
     (D.ROOT / "outputs/app_gap.json").write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps({k: v for k, v in out.items() if k != "monthly_city"}, indent=1, default=float))

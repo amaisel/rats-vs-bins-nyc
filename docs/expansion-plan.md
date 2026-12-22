@@ -1,6 +1,6 @@
 # Expansion plan: do the bins cut rat reports across seven more districts?
 
-Status: v1, 2026-12-22. Written before any estimate of the bins' effect in these seven districts. Section 1 lists the later data that had already been seen or used. Frozen at the commit that merges this file to main. Later changes go in `docs/deviations.md`, with the date, the reason and what had been seen.
+Status: v2, 2026-12-22. Version 2 (deviation 14) corrects the cause of the app gap, tightens the rule for new gaps and fixes the rebuild steps. No later data was seen in between. Written before any estimate of the bins' effect in these seven districts. Section 1 lists the later data that had already been seen or used. Frozen at the commit that merges this file to main. Later changes go in `docs/deviations.md`, with the date, the reason and what had been seen.
 
 ## 1. What had already been seen
 
@@ -43,7 +43,7 @@ Some Brooklyn 2 schools were due to get bins in fall 2025, before the main rollo
 
 **Main outcome:** different addresses reporting a rat sighting to 311 in each district and month. The West Harlem study counted one report per address per day. That lets one persistent caller move a district, because the same address can count many times. The old measure is reported next to the new one.
 
-**Missing app reports.** Rat reports filed through the 311 mobile app are absent from the public data from September 16, 2025 to July 28, 2026 (`scripts/app_gap.py`), so September 2025 to July 2026 is left out of every "before" period. The same rule applies to any new gap: if a channel (a value of `open_data_channel_type`) that carried at least 10% of citywide rat sightings in the previous 12 months has none for 14 days in a row, every month touched is left out for all districts, and the after period runs until it has 12 usable months.
+**App gap.** The public data has no rat reports filed through the 311 mobile app from September 16, 2025 to July 28, 2026 (`scripts/app_gap.py`), most likely because the app was not taking them [5], so September 2025 to July 2026 is left out of every "before" period. The same rule applies to any new gap: if a channel (a value of `open_data_channel_type`) that carried at least 10% of citywide rat sightings in the 12 usable months before it has none, or under 5% of its usual daily number, for 14 days in a row, every month touched is left out for all districts, and the after period runs until it has 12 usable months. This check uses only citywide counts by channel and day, never districts. It is the one look at later rat data allowed before the result, and the months it finds are committed to the schedule file first.
 
 Inspections are not part of this plan. The West Harlem study showed they are too noisy to help.
 
@@ -68,11 +68,11 @@ If p ≤ 0.05 but another condition fails: **"reports fell more than chance woul
 
 If p > 0.05: **"no evidence of a reduction."**
 
-We also say whether the 90% range excludes a 23% drop. That is only a reference size: the city's 23% was a raw year-over-year change that appears to include missing data, while this is a change relative to other districts.
+We also say whether the 90% range excludes a 23% drop. That is only a reference size: the city's 23% was a raw year-over-year change that falls partly in the app gap, while this is a change relative to other districts.
 
 **Also reported, but they do not decide:** each district alone; the old outcome; phone and web reports only; dropping the neighbors of all seven districts; all possible comparison districts instead of 10; and weighting by size.
 
-**One main test, once,** when all waves have 12 usable months plus 2 months for late data. The rat and heat files are downloaded together at that point, with the same queries as before, and rebuilt with `build_expansion_panel.py --src FILE --through YYYY-MM` and `fetch.py` then `build_panels.py`. One progress report may come when waves 1 and 2 are ready. It gives estimates and ranges for those four districts, and no p-value or verdict.
+**One main test, once,** when all waves have 12 usable months plus 2 months for late data. All data is downloaded at that point, in a separate copy of the repo so the West Harlem files stay as published: `fetch.py`, then `build_panels.py`, then the new-gap check in section 4, then `build_expansion_panel.py --src data/raw/sr311_rodent.csv.gz --through YYYY-MM`, then `expansion_did.py --unblind`. One progress report may come when waves 1 and 2 are ready. It gives estimates and ranges for those four districts, and no p-value or verdict.
 
 ## 7. What this can detect
 
@@ -104,7 +104,7 @@ On the city's current dates, the four-district progress report could come around
 ## 9. Known weaknesses
 
 - The city chose the order, perhaps partly on trash or rat problems. The p-value treats the seven as if they were a random draw. Matching on earlier trends helps but does not remove this.
-- For Brooklyn 2, the app gap falls between the before and after periods. For wave 2 it sits inside the before period, with four months after it. In August 2026 the app carried a slightly smaller share of rat reports than before, and that share ranges from 10% to 49% by district, so a lasting switch away from the app could tilt the results. The phone-and-web check speaks to this.
+- For Brooklyn 2, the app gap falls between the before and after periods. For wave 2 it sits inside the before period, with four months after it. In August 2026 the app carried a slightly smaller share of rat reports than before, and that share ranges from 10% to 49% by district, so a lasting switch from the app or phone to the website could tilt the results. The app's rat form changed again on September 29, 2026 [5], and more changes are likely. The phone-and-web check speaks to this.
 - Leaving out the gap makes the before periods lopsided by season. Brooklyn 2's has two Januaries to Augusts but only one September to December. This matters if districts have different seasonal patterns, and section 7 does not reproduce it exactly.
 - More districts get bins from 2028, which shrinks the comparison pool. Removing 13 random districts barely changed section 7, but the real list may differ.
 - Bins could change how people report without changing rats.
@@ -116,3 +116,4 @@ On the city's current dates, the four-district progress report could come around
 2. Mayor's Office, October 29, 2026: https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-installs-brooklyn-s-first-residential-empire-bins-
 3. NYC Rules, "Expansion of Containerization Program", effective January 13, 2027: https://rules.cityofnewyork.us/rule/dsny-proposed-rules-expanding-containerization-program/
 4. DSNY press release 26-53, December 14, 2026: https://www.nyc.gov/site/dsny/news/26-053/dsny-publishes-final-rule-expand-containerization-three-bronx-queens-districts-next-spring
+5. NYC 311 app, App Store version history, versions 5.23.0 (July 28, 2026) and 5.25.0 (September 29, 2026): https://apps.apple.com/us/app/nyc-311/id324897619

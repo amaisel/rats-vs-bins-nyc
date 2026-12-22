@@ -27,7 +27,7 @@ PANEL = ROOT / "data/derived/expansion_o1_monthly.csv.gz"
 ADJ = ROOT / "data/derived/district_neighbours.json"
 BLIND_FROM = pd.Period("2026-10", "M")  # Brooklyn 2's first residential bin: October 29, 2026
 EXCLUDED = [(pd.Period("2020-03", "M"), pd.Period("2021-12", "M")),  # pandemic
-            (pd.Period("2025-09", "M"), pd.Period("2026-07", "M"))]  # 311 app rat reports missing (scripts/app_gap.py)
+            (pd.Period("2025-09", "M"), pd.Period("2026-07", "M"))]  # 311 app not carrying rat reports (scripts/app_gap.py)
 WAVES = {1: ["BK02"], 2: ["BX02", "BX05", "QN02"], 3: ["MN02", "BK08", "SI01"]}
 TREATED = [d for w in WAVES.values() for d in w]
 SEEN = "MN09"
