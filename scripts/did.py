@@ -205,6 +205,13 @@ def main() -> None:
     # so a per-1,000-lots rate is absorbed by the district fixed effect.
     cnt = o2[["district", "period", "y"]]
     res["O2_secondary_rat_activity_property_count"] = strip(D.run(cnt, pool2, pre_q, post_q, "poisson", False))
+    pp = D.DER / "o2_quarterly_a6_preinspected.csv.gz"
+    if pp.exists():  # run after other results were seen (deviation 11)
+        x = pd.read_csv(pp)
+        x["period"] = pd.PeriodIndex(x["period"], freq="M")
+        x = x[["district", "period", "y", "n"]]
+        res["O2_secondary_preinspected_properties"] = strip(D.run(x, D.pool_o2(x, pre_q), pre_q, post_q,
+                                                                  "binomial", True))
     res["O2_vs_MN11_only"] = R.did_beta(o2, R.TREATED, ["MN11"], pre_q, post_q, "binomial")
 
     # ------------------------------------------------ classification (plan section 8)

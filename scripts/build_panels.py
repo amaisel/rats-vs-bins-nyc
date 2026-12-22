@@ -199,6 +199,17 @@ def main(s3: bool = False) -> None:
         g = g.reindex(pd.MultiIndex.from_product([names, qs], names=["district", "q"]), fill_value=0)
         g = g.reset_index().rename(columns={"q": "period"})
         g.to_csv(DER / f"o2_quarterly_a{anchor}{sfx}.csv.gz", index=False)
+        if anchor == 6 and not s3:
+            # Secondary (plan section 4): only properties that also had an initial inspection in the
+            # primary pre-period (pilot quarters June 2022 to August 2024).
+            pre_q = pd.period_range("2022-06", "2024-06", freq="M")[::3]
+            pre_props = set(first.loc[first["q"].isin(pre_q), "prop"])
+            fp = first[first["prop"].isin(pre_props)]
+            g2 = fp.groupby(["district", "q"]).agg(n=("rat", "size"), y=("rat", "sum"))
+            g2 = g2.reindex(pd.MultiIndex.from_product([names, qs], names=["district", "q"]), fill_value=0)
+            g2.reset_index().rename(columns={"q": "period"}).to_csv(
+                DER / "o2_quarterly_a6_preinspected.csv.gz", index=False)
+            checks["o2_preinspected_properties"] = len(pre_props)
 
     if s3:
         return
