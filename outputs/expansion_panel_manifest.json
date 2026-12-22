@@ -1,0 +1,6 @@
+{
+ "source": "sr311_rodent_to_2026-09.csv.gz",
+ "source_sha256": "6ff1353e829f6bb9a688d41ed4b0a49bf3766feb28a17a87fec36b251f7bae23",
+ "last_month": "2026-09",
+ "queries": "76ig-c548 (2015-2019) and erm2-nwe9 (2020 on), complaint_type = 'Rodent'"
+}

@@ -1,0 +1,259 @@
+{
+ "last_app_report_before_gap": "2025-09-16 13:08:25",
+ "first_app_report_after_gap": "2026-07-28 11:18:29",
+ "app_reports_in_full_gap_months": 0,
+ "year_over_year": {
+  "pilot year, Jun 2025-May 2026": {
+   "city all": -0.229,
+   "city phone_web": -0.048,
+   "MN09 all": -0.218,
+   "MN09 phone_web": -0.024,
+   "matched 10 all": -0.193,
+   "matched 10 phone_web": 0.015
+  },
+  "before the gap, Jun-Aug 2025": {
+   "city all": -0.154,
+   "city phone_web": -0.144,
+   "MN09 all": -0.007,
+   "MN09 phone_web": 0.097,
+   "matched 10 all": -0.205,
+   "matched 10 phone_web": -0.191
+  },
+  "gap, Oct 2025-Jun 2026": {
+   "city all": -0.273,
+   "city phone_web": 0.025,
+   "MN09 all": -0.329,
+   "MN09 phone_web": -0.033,
+   "matched 10 all": -0.185,
+   "matched 10 phone_web": 0.157
+  },
+  "app back, Aug 2026": {
+   "city all": -0.062,
+   "city phone_web": -0.011,
+   "MN09 all": 0.172,
+   "MN09 phone_web": 0.238,
+   "matched 10 all": 0.126,
+   "matched 10 phone_web": 0.157
+  },
+  "Aug-Sep 2026 against Aug-Sep 2024": {
+   "city all": -0.257,
+   "city phone_web": -0.237
+  }
+ },
+ "app_share_before_gap": {
+  "city": 0.29,
+  "MN09": 0.297,
+  "matched 10": 0.301,
+  "lowest and highest district": [
+   0.102,
+   0.488
+  ]
+ },
+ "west_harlem": {
+  "all channels, as published": {
+   "effect": 0.15584080555406699,
+   "range90": [
+    -0.21085418316428994,
+    0.6778084043727401
+   ],
+   "p_one_sided": 0.660377358490566,
+   "n_placebos": 52,
+   "matched": [
+    "MN08",
+    "BK08",
+    "BK04",
+    "BK17",
+    "QN01",
+    "BK03",
+    "BX12",
+    "QN02",
+    "MN03",
+    "BK05"
+   ]
+  },
+  "phone and web only": {
+   "effect": 0.13992401215805206,
+   "range90": [
+    -0.2243544358020807,
+    0.6567995964306126
+   ],
+   "p_one_sided": 0.7659574468085106,
+   "n_placebos": 46,
+   "matched": [
+    "BK08",
+    "MN08",
+    "BX03",
+    "QN07",
+    "BX04",
+    "BK03",
+    "BK17",
+    "QN05",
+    "QN01",
+    "BK09"
+   ]
+  },
+  "all channels, June to August 2025 only": {
+   "effect": 0.292455840125303,
+   "range90": [
+    -0.14481667407882726,
+    0.9393487929257114
+   ],
+   "p_one_sided": 0.8301886792452831,
+   "n_placebos": 52,
+   "matched": [
+    "MN08",
+    "BK08",
+    "BK04",
+    "BK17",
+    "QN01",
+    "BK03",
+    "BX12",
+    "QN02",
+    "MN03",
+    "BK05"
+   ]
+  }
+ },
+ "monthly_city": {
+  "2024-06": {
+   "all": 2394,
+   "phone_web": 1729,
+   "app": 679
+  },
+  "2024-07": {
+   "all": 2609,
+   "phone_web": 1924,
+   "app": 694
+  },
+  "2024-08": {
+   "all": 2506,
+   "phone_web": 1773,
+   "app": 750
+  },
+  "2024-09": {
+   "all": 2353,
+   "phone_web": 1725,
+   "app": 636
+  },
+  "2024-10": {
+   "all": 2017,
+   "phone_web": 1459,
+   "app": 565
+  },
+  "2024-11": {
+   "all": 1482,
+   "phone_web": 984,
+   "app": 500
+  },
+  "2024-12": {
+   "all": 1046,
+   "phone_web": 699,
+   "app": 351
+  },
+  "2025-01": {
+   "all": 1235,
+   "phone_web": 868,
+   "app": 372
+  },
+  "2025-02": {
+   "all": 1199,
+   "phone_web": 852,
+   "app": 353
+  },
+  "2025-03": {
+   "all": 1734,
+   "phone_web": 1231,
+   "app": 507
+  },
+  "2025-04": {
+   "all": 1764,
+   "phone_web": 1259,
+   "app": 510
+  },
+  "2025-05": {
+   "all": 2035,
+   "phone_web": 1478,
+   "app": 568
+  },
+  "2025-06": {
+   "all": 2221,
+   "phone_web": 1610,
+   "app": 614
+  },
+  "2025-07": {
+   "all": 2084,
+   "phone_web": 1567,
+   "app": 526
+  },
+  "2025-08": {
+   "all": 2047,
+   "phone_web": 1466,
+   "app": 590
+  },
+  "2025-09": {
+   "all": 1788,
+   "phone_web": 1445,
+   "app": 347
+  },
+  "2025-10": {
+   "all": 1315,
+   "phone_web": 1315,
+   "app": 0
+  },
+  "2025-11": {
+   "all": 900,
+   "phone_web": 900,
+   "app": 0
+  },
+  "2025-12": {
+   "all": 761,
+   "phone_web": 761,
+   "app": 0
+  },
+  "2026-01": {
+   "all": 867,
+   "phone_web": 867,
+   "app": 0
+  },
+  "2026-02": {
+   "all": 763,
+   "phone_web": 763,
+   "app": 0
+  },
+  "2026-03": {
+   "all": 1313,
+   "phone_web": 1313,
+   "app": 0
+  },
+  "2026-04": {
+   "all": 1390,
+   "phone_web": 1390,
+   "app": 0
+  },
+  "2026-05": {
+   "all": 1812,
+   "phone_web": 1812,
+   "app": 0
+  },
+  "2026-06": {
+   "all": 1584,
+   "phone_web": 1584,
+   "app": 0
+  },
+  "2026-07": {
+   "all": 1640,
+   "phone_web": 1575,
+   "app": 65
+  },
+  "2026-08": {
+   "all": 1920,
+   "phone_web": 1450,
+   "app": 479
+  },
+  "2026-09": {
+   "all": 1688,
+   "phone_web": 1219,
+   "app": 473
+  }
+ }
+}

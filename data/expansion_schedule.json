@@ -1,0 +1,47 @@
+{
+ "note": "Rules: docs/expansion-plan.md section 3. planned_start is what the rule gives if the city never announces completion. Fill in start, later and excluded_months from official city pages, and commit each before downloading any later rat data.",
+ "BK02": {
+  "wave": 1,
+  "planned_start": "2027-01",
+  "start": null,
+  "source": "Rule effective 2026-08-07 (required by October 15, 2026); mayor's release 2026-10-29 (first residential bin that day, done by the end of fall). Completion not confirmed as of 2026-12-22."
+ },
+ "BX02": {
+  "wave": 2,
+  "planned_start": "2027-07",
+  "start": null,
+  "source": "Rule effective 2027-01-13: required by June 30, 2027"
+ },
+ "BX05": {
+  "wave": 2,
+  "planned_start": "2027-07",
+  "start": null,
+  "source": "Rule effective 2027-01-13: required by June 30, 2027"
+ },
+ "QN02": {
+  "wave": 2,
+  "planned_start": "2027-07",
+  "start": null,
+  "source": "Rule effective 2027-01-13: required by June 30, 2027"
+ },
+ "MN02": {
+  "wave": 3,
+  "planned_start": null,
+  "start": null,
+  "source": "DSNY release 26-53, 2026-12-14: later in 2027, no rule yet"
+ },
+ "BK08": {
+  "wave": 3,
+  "planned_start": null,
+  "start": null,
+  "source": "DSNY release 26-53, 2026-12-14: later in 2027, no rule yet"
+ },
+ "SI01": {
+  "wave": 3,
+  "planned_start": null,
+  "start": null,
+  "source": "DSNY release 26-53, 2026-12-14: later in 2027, no rule yet"
+ },
+ "later": null,
+ "excluded_months": null
+}

@@ -6,3 +6,4 @@ shapely
 matplotlib
 requests
 pytest
+pyproj

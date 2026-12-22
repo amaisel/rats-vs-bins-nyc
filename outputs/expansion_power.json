@@ -1,0 +1,764 @@
+{
+ "clean | addresses | 1 district | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.259,
+  "drop_needed_80": -0.383,
+  "sd_log": 0.186,
+  "median_log": -0.06,
+  "pool": 38
+ },
+ "clean | addresses | 1 district | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.232,
+  "drop_needed_80": -0.342,
+  "sd_log": 0.172,
+  "median_log": -0.042,
+  "pool": 38
+ },
+ "clean | addresses | 1 district | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.259,
+  "drop_needed_80": -0.383,
+  "sd_log": 0.186,
+  "median_log": -0.06,
+  "pool": 38
+ },
+ "clean | addresses | 1 district | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.232,
+  "drop_needed_80": -0.342,
+  "sd_log": 0.172,
+  "median_log": -0.042,
+  "pool": 38
+ },
+ "clean | addresses | 1 district | all donors | equal | 6 months": {
+  "drop_needed_50": -0.273,
+  "drop_needed_80": -0.358,
+  "sd_log": 0.192,
+  "median_log": -0.028,
+  "pool": 38
+ },
+ "clean | addresses | 1 district | all donors | equal | 12 months": {
+  "drop_needed_50": -0.262,
+  "drop_needed_80": -0.36,
+  "sd_log": 0.179,
+  "median_log": -0.005,
+  "pool": 38
+ },
+ "clean | addresses | 1 district | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.273,
+  "drop_needed_80": -0.358,
+  "sd_log": 0.192,
+  "median_log": -0.028,
+  "pool": 38
+ },
+ "clean | addresses | 1 district | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.262,
+  "drop_needed_80": -0.36,
+  "sd_log": 0.179,
+  "median_log": -0.005,
+  "pool": 38
+ },
+ "clean | addresses | 4 districts | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.13,
+  "drop_needed_80": -0.199,
+  "sd_log": 0.09,
+  "median_log": -0.042,
+  "pool": 38
+ },
+ "clean | addresses | 4 districts | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.139,
+  "drop_needed_80": -0.203,
+  "sd_log": 0.091,
+  "median_log": -0.037,
+  "pool": 38
+ },
+ "clean | addresses | 4 districts | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.132,
+  "drop_needed_80": -0.199,
+  "sd_log": 0.09,
+  "median_log": -0.043,
+  "pool": 38
+ },
+ "clean | addresses | 4 districts | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.139,
+  "drop_needed_80": -0.206,
+  "sd_log": 0.093,
+  "median_log": -0.042,
+  "pool": 38
+ },
+ "clean | addresses | 4 districts | all donors | equal | 6 months": {
+  "drop_needed_50": -0.135,
+  "drop_needed_80": -0.199,
+  "sd_log": 0.09,
+  "median_log": -0.015,
+  "pool": 38
+ },
+ "clean | addresses | 4 districts | all donors | equal | 12 months": {
+  "drop_needed_50": -0.139,
+  "drop_needed_80": -0.201,
+  "sd_log": 0.092,
+  "median_log": -0.016,
+  "pool": 38
+ },
+ "clean | addresses | 4 districts | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.133,
+  "drop_needed_80": -0.199,
+  "sd_log": 0.091,
+  "median_log": -0.018,
+  "pool": 38
+ },
+ "clean | addresses | 4 districts | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.144,
+  "drop_needed_80": -0.208,
+  "sd_log": 0.093,
+  "median_log": -0.018,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.125,
+  "drop_needed_80": -0.185,
+  "sd_log": 0.082,
+  "median_log": -0.043,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.109,
+  "drop_needed_80": -0.172,
+  "sd_log": 0.079,
+  "median_log": -0.035,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.125,
+  "drop_needed_80": -0.185,
+  "sd_log": 0.081,
+  "median_log": -0.043,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.114,
+  "drop_needed_80": -0.176,
+  "sd_log": 0.081,
+  "median_log": -0.035,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | all donors | equal | 6 months": {
+  "drop_needed_50": -0.126,
+  "drop_needed_80": -0.186,
+  "sd_log": 0.082,
+  "median_log": -0.026,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | all donors | equal | 12 months": {
+  "drop_needed_50": -0.111,
+  "drop_needed_80": -0.175,
+  "sd_log": 0.08,
+  "median_log": -0.022,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.118,
+  "drop_needed_80": -0.178,
+  "sd_log": 0.081,
+  "median_log": -0.024,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.118,
+  "drop_needed_80": -0.176,
+  "sd_log": 0.08,
+  "median_log": -0.017,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | matched 10 | equal | 12 months | strict neighbours": {
+  "drop_needed_50": -0.121,
+  "drop_needed_80": -0.19,
+  "sd_log": 0.088,
+  "median_log": -0.02,
+  "pool": 38
+ },
+ "clean | addresses | 7 districts | matched 10 | equal | 12 months | later rollout": {
+  "drop_needed_50": -0.118,
+  "drop_needed_80": -0.174,
+  "sd_log": 0.076,
+  "median_log": 0.002,
+  "pool": 25
+ },
+ "clean | full rule, chance of passing by true drop": {
+  "0%": 0.05,
+  "10%": 0.36,
+  "15%": 0.642,
+  "20%": 0.864,
+  "23%": 0.941,
+  "25%": 0.972,
+  "30%": 0.998
+ },
+ "fake dates | addresses | the seven real districts": {
+  "effect": -0.05555422219787287,
+  "range90": [
+   -0.1505783739704023,
+   0.09862802481834798
+  ],
+  "p_one_sided": 0.3946053946053946
+ },
+ "clean | reports | 1 district | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.287,
+  "drop_needed_80": -0.371,
+  "sd_log": 0.213,
+  "median_log": -0.066,
+  "pool": 42
+ },
+ "clean | reports | 1 district | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.257,
+  "drop_needed_80": -0.407,
+  "sd_log": 0.18,
+  "median_log": -0.049,
+  "pool": 42
+ },
+ "clean | reports | 1 district | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.287,
+  "drop_needed_80": -0.371,
+  "sd_log": 0.213,
+  "median_log": -0.066,
+  "pool": 42
+ },
+ "clean | reports | 1 district | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.257,
+  "drop_needed_80": -0.407,
+  "sd_log": 0.18,
+  "median_log": -0.049,
+  "pool": 42
+ },
+ "clean | reports | 1 district | all donors | equal | 6 months": {
+  "drop_needed_50": -0.321,
+  "drop_needed_80": -0.432,
+  "sd_log": 0.216,
+  "median_log": -0.038,
+  "pool": 42
+ },
+ "clean | reports | 1 district | all donors | equal | 12 months": {
+  "drop_needed_50": -0.298,
+  "drop_needed_80": -0.402,
+  "sd_log": 0.191,
+  "median_log": -0.003,
+  "pool": 42
+ },
+ "clean | reports | 1 district | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.321,
+  "drop_needed_80": -0.432,
+  "sd_log": 0.216,
+  "median_log": -0.038,
+  "pool": 42
+ },
+ "clean | reports | 1 district | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.298,
+  "drop_needed_80": -0.402,
+  "sd_log": 0.191,
+  "median_log": -0.003,
+  "pool": 42
+ },
+ "clean | reports | 4 districts | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.157,
+  "drop_needed_80": -0.236,
+  "sd_log": 0.11,
+  "median_log": -0.037,
+  "pool": 42
+ },
+ "clean | reports | 4 districts | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.161,
+  "drop_needed_80": -0.234,
+  "sd_log": 0.106,
+  "median_log": -0.04,
+  "pool": 42
+ },
+ "clean | reports | 4 districts | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.163,
+  "drop_needed_80": -0.246,
+  "sd_log": 0.114,
+  "median_log": -0.04,
+  "pool": 42
+ },
+ "clean | reports | 4 districts | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.164,
+  "drop_needed_80": -0.238,
+  "sd_log": 0.111,
+  "median_log": -0.042,
+  "pool": 42
+ },
+ "clean | reports | 4 districts | all donors | equal | 6 months": {
+  "drop_needed_50": -0.162,
+  "drop_needed_80": -0.236,
+  "sd_log": 0.109,
+  "median_log": -0.017,
+  "pool": 42
+ },
+ "clean | reports | 4 districts | all donors | equal | 12 months": {
+  "drop_needed_50": -0.163,
+  "drop_needed_80": -0.237,
+  "sd_log": 0.107,
+  "median_log": -0.017,
+  "pool": 42
+ },
+ "clean | reports | 4 districts | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.167,
+  "drop_needed_80": -0.244,
+  "sd_log": 0.113,
+  "median_log": -0.019,
+  "pool": 42
+ },
+ "clean | reports | 4 districts | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.17,
+  "drop_needed_80": -0.245,
+  "sd_log": 0.111,
+  "median_log": -0.017,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.129,
+  "drop_needed_80": -0.197,
+  "sd_log": 0.092,
+  "median_log": -0.054,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.124,
+  "drop_needed_80": -0.189,
+  "sd_log": 0.087,
+  "median_log": -0.039,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.132,
+  "drop_needed_80": -0.2,
+  "sd_log": 0.095,
+  "median_log": -0.051,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.131,
+  "drop_needed_80": -0.201,
+  "sd_log": 0.091,
+  "median_log": -0.04,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | all donors | equal | 6 months": {
+  "drop_needed_50": -0.142,
+  "drop_needed_80": -0.206,
+  "sd_log": 0.093,
+  "median_log": -0.031,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | all donors | equal | 12 months": {
+  "drop_needed_50": -0.131,
+  "drop_needed_80": -0.2,
+  "sd_log": 0.089,
+  "median_log": -0.022,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.139,
+  "drop_needed_80": -0.208,
+  "sd_log": 0.095,
+  "median_log": -0.031,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.132,
+  "drop_needed_80": -0.202,
+  "sd_log": 0.092,
+  "median_log": -0.022,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | matched 10 | equal | 12 months | strict neighbours": {
+  "drop_needed_50": -0.141,
+  "drop_needed_80": -0.216,
+  "sd_log": 0.099,
+  "median_log": -0.03,
+  "pool": 42
+ },
+ "clean | reports | 7 districts | matched 10 | equal | 12 months | later rollout": {
+  "drop_needed_50": -0.12,
+  "drop_needed_80": -0.177,
+  "sd_log": 0.077,
+  "median_log": 0.013,
+  "pool": 29
+ },
+ "fake dates | reports | the seven real districts": {
+  "effect": -0.05827200520906928,
+  "range90": [
+   -0.15447773878874083,
+   0.11798213901532129
+  ],
+  "p_one_sided": 0.38961038961038963
+ },
+ "recent | addresses | 1 district | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.318,
+  "drop_needed_80": -0.439,
+  "sd_log": 0.226,
+  "median_log": 0.018,
+  "pool": 46
+ },
+ "recent | addresses | 1 district | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.359,
+  "drop_needed_80": -0.475,
+  "sd_log": 0.235,
+  "median_log": 0.02,
+  "pool": 46
+ },
+ "recent | addresses | 1 district | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.318,
+  "drop_needed_80": -0.439,
+  "sd_log": 0.226,
+  "median_log": 0.018,
+  "pool": 46
+ },
+ "recent | addresses | 1 district | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.359,
+  "drop_needed_80": -0.475,
+  "sd_log": 0.235,
+  "median_log": 0.02,
+  "pool": 46
+ },
+ "recent | addresses | 1 district | all donors | equal | 6 months": {
+  "drop_needed_50": -0.342,
+  "drop_needed_80": -0.432,
+  "sd_log": 0.208,
+  "median_log": 0.014,
+  "pool": 46
+ },
+ "recent | addresses | 1 district | all donors | equal | 12 months": {
+  "drop_needed_50": -0.328,
+  "drop_needed_80": -0.458,
+  "sd_log": 0.22,
+  "median_log": -0.014,
+  "pool": 46
+ },
+ "recent | addresses | 1 district | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.342,
+  "drop_needed_80": -0.432,
+  "sd_log": 0.208,
+  "median_log": 0.014,
+  "pool": 46
+ },
+ "recent | addresses | 1 district | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.328,
+  "drop_needed_80": -0.458,
+  "sd_log": 0.22,
+  "median_log": -0.014,
+  "pool": 46
+ },
+ "recent | addresses | 4 districts | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.225,
+  "drop_needed_80": -0.309,
+  "sd_log": 0.142,
+  "median_log": 0.011,
+  "pool": 46
+ },
+ "recent | addresses | 4 districts | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.2,
+  "drop_needed_80": -0.281,
+  "sd_log": 0.128,
+  "median_log": 0.017,
+  "pool": 46
+ },
+ "recent | addresses | 4 districts | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.204,
+  "drop_needed_80": -0.299,
+  "sd_log": 0.139,
+  "median_log": 0.003,
+  "pool": 46
+ },
+ "recent | addresses | 4 districts | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.186,
+  "drop_needed_80": -0.273,
+  "sd_log": 0.127,
+  "median_log": 0.015,
+  "pool": 46
+ },
+ "recent | addresses | 4 districts | all donors | equal | 6 months": {
+  "drop_needed_50": -0.229,
+  "drop_needed_80": -0.31,
+  "sd_log": 0.142,
+  "median_log": 0.001,
+  "pool": 46
+ },
+ "recent | addresses | 4 districts | all donors | equal | 12 months": {
+  "drop_needed_50": -0.198,
+  "drop_needed_80": -0.277,
+  "sd_log": 0.124,
+  "median_log": -0.001,
+  "pool": 46
+ },
+ "recent | addresses | 4 districts | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.205,
+  "drop_needed_80": -0.293,
+  "sd_log": 0.135,
+  "median_log": -0.006,
+  "pool": 46
+ },
+ "recent | addresses | 4 districts | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.184,
+  "drop_needed_80": -0.267,
+  "sd_log": 0.12,
+  "median_log": -0.004,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.161,
+  "drop_needed_80": -0.23,
+  "sd_log": 0.103,
+  "median_log": 0.009,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.15,
+  "drop_needed_80": -0.216,
+  "sd_log": 0.096,
+  "median_log": 0.019,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.151,
+  "drop_needed_80": -0.222,
+  "sd_log": 0.101,
+  "median_log": 0.005,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.141,
+  "drop_needed_80": -0.211,
+  "sd_log": 0.096,
+  "median_log": 0.01,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | all donors | equal | 6 months": {
+  "drop_needed_50": -0.158,
+  "drop_needed_80": -0.229,
+  "sd_log": 0.103,
+  "median_log": -0.01,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | all donors | equal | 12 months": {
+  "drop_needed_50": -0.149,
+  "drop_needed_80": -0.213,
+  "sd_log": 0.093,
+  "median_log": 0.004,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.151,
+  "drop_needed_80": -0.217,
+  "sd_log": 0.098,
+  "median_log": -0.013,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.134,
+  "drop_needed_80": -0.201,
+  "sd_log": 0.09,
+  "median_log": -0.006,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | matched 10 | equal | 12 months | strict neighbours": {
+  "drop_needed_50": -0.172,
+  "drop_needed_80": -0.24,
+  "sd_log": 0.108,
+  "median_log": 0.02,
+  "pool": 46
+ },
+ "recent | addresses | 7 districts | matched 10 | equal | 12 months | later rollout": {
+  "drop_needed_50": -0.151,
+  "drop_needed_80": -0.213,
+  "sd_log": 0.096,
+  "median_log": -0.017,
+  "pool": 33
+ },
+ "recent | full rule, chance of passing by true drop": {
+  "0%": 0.05,
+  "10%": 0.28,
+  "15%": 0.5,
+  "20%": 0.739,
+  "23%": 0.85,
+  "25%": 0.909,
+  "30%": 0.986
+ },
+ "recent | reports | 1 district | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.296,
+  "drop_needed_80": -0.43,
+  "sd_log": 0.242,
+  "median_log": 0.005,
+  "pool": 46
+ },
+ "recent | reports | 1 district | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.352,
+  "drop_needed_80": -0.478,
+  "sd_log": 0.243,
+  "median_log": 0.032,
+  "pool": 46
+ },
+ "recent | reports | 1 district | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.296,
+  "drop_needed_80": -0.43,
+  "sd_log": 0.242,
+  "median_log": 0.005,
+  "pool": 46
+ },
+ "recent | reports | 1 district | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.352,
+  "drop_needed_80": -0.478,
+  "sd_log": 0.243,
+  "median_log": 0.032,
+  "pool": 46
+ },
+ "recent | reports | 1 district | all donors | equal | 6 months": {
+  "drop_needed_50": -0.372,
+  "drop_needed_80": -0.452,
+  "sd_log": 0.233,
+  "median_log": 0.034,
+  "pool": 46
+ },
+ "recent | reports | 1 district | all donors | equal | 12 months": {
+  "drop_needed_50": -0.372,
+  "drop_needed_80": -0.488,
+  "sd_log": 0.24,
+  "median_log": 0.01,
+  "pool": 46
+ },
+ "recent | reports | 1 district | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.372,
+  "drop_needed_80": -0.452,
+  "sd_log": 0.233,
+  "median_log": 0.034,
+  "pool": 46
+ },
+ "recent | reports | 1 district | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.372,
+  "drop_needed_80": -0.488,
+  "sd_log": 0.24,
+  "median_log": 0.01,
+  "pool": 46
+ },
+ "recent | reports | 4 districts | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.243,
+  "drop_needed_80": -0.331,
+  "sd_log": 0.153,
+  "median_log": -0.001,
+  "pool": 46
+ },
+ "recent | reports | 4 districts | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.201,
+  "drop_needed_80": -0.289,
+  "sd_log": 0.136,
+  "median_log": 0.003,
+  "pool": 46
+ },
+ "recent | reports | 4 districts | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.22,
+  "drop_needed_80": -0.32,
+  "sd_log": 0.149,
+  "median_log": -0.011,
+  "pool": 46
+ },
+ "recent | reports | 4 districts | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.195,
+  "drop_needed_80": -0.287,
+  "sd_log": 0.136,
+  "median_log": -0.001,
+  "pool": 46
+ },
+ "recent | reports | 4 districts | all donors | equal | 6 months": {
+  "drop_needed_50": -0.244,
+  "drop_needed_80": -0.332,
+  "sd_log": 0.154,
+  "median_log": -0.001,
+  "pool": 46
+ },
+ "recent | reports | 4 districts | all donors | equal | 12 months": {
+  "drop_needed_50": -0.212,
+  "drop_needed_80": -0.296,
+  "sd_log": 0.134,
+  "median_log": -0.001,
+  "pool": 46
+ },
+ "recent | reports | 4 districts | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.227,
+  "drop_needed_80": -0.324,
+  "sd_log": 0.149,
+  "median_log": -0.011,
+  "pool": 46
+ },
+ "recent | reports | 4 districts | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.207,
+  "drop_needed_80": -0.296,
+  "sd_log": 0.132,
+  "median_log": -0.009,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | matched 10 | equal | 6 months": {
+  "drop_needed_50": -0.176,
+  "drop_needed_80": -0.248,
+  "sd_log": 0.11,
+  "median_log": -0.002,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | matched 10 | equal | 12 months": {
+  "drop_needed_50": -0.164,
+  "drop_needed_80": -0.233,
+  "sd_log": 0.103,
+  "median_log": 0.007,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | matched 10 | sqrt | 6 months": {
+  "drop_needed_50": -0.168,
+  "drop_needed_80": -0.241,
+  "sd_log": 0.108,
+  "median_log": -0.003,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | matched 10 | sqrt | 12 months": {
+  "drop_needed_50": -0.154,
+  "drop_needed_80": -0.228,
+  "sd_log": 0.104,
+  "median_log": -0.001,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | all donors | equal | 6 months": {
+  "drop_needed_50": -0.171,
+  "drop_needed_80": -0.249,
+  "sd_log": 0.112,
+  "median_log": -0.015,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | all donors | equal | 12 months": {
+  "drop_needed_50": -0.16,
+  "drop_needed_80": -0.229,
+  "sd_log": 0.104,
+  "median_log": -0.003,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | all donors | sqrt | 6 months": {
+  "drop_needed_50": -0.163,
+  "drop_needed_80": -0.238,
+  "sd_log": 0.108,
+  "median_log": -0.02,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | all donors | sqrt | 12 months": {
+  "drop_needed_50": -0.149,
+  "drop_needed_80": -0.221,
+  "sd_log": 0.101,
+  "median_log": -0.012,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | matched 10 | equal | 12 months | strict neighbours": {
+  "drop_needed_50": -0.192,
+  "drop_needed_80": -0.267,
+  "sd_log": 0.118,
+  "median_log": 0.004,
+  "pool": 46
+ },
+ "recent | reports | 7 districts | matched 10 | equal | 12 months | later rollout": {
+  "drop_needed_50": -0.156,
+  "drop_needed_80": -0.228,
+  "sd_log": 0.104,
+  "median_log": -0.042,
+  "pool": 33
+ }
+}
