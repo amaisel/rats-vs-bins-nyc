@@ -134,9 +134,8 @@ def main() -> None:
     manifest["files"]["sr311_negcontrols.csv"] = {"datasets": {SR311_OLD: n_old, SR311: n_new}, "query": q,
                                                   "rowsUpdatedAt_after": {d: rows_updated_at(d) for d in (SR311_OLD, SR311)}}
 
-    q = {"$select": "job_ticket_or_work_order_id,job_id,job_progress,inspection_type,inspection_date,result,"
-                    "approved_date,bbl,bin,boro_code,block,lot,house_number,street_name,zip_code,borough,"
-                    "latitude,longitude,community_board,nta",
+    q = {"$select": "job_id,inspection_type,inspection_date,result,bbl,bin,boro_code,block,lot,"
+                    "house_number,street_name,zip_code,borough,latitude,longitude,community_board,nta",
          "$where": f"inspection_date >= {since}"}
     manifest["files"]["inspections.csv"] = {"server_count": row_count(INSPECT, q["$where"]),
         "dataset": INSPECT, "query": q, "rowsUpdatedAt": rows_updated_at(INSPECT),
