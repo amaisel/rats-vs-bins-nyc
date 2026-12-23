@@ -1,0 +1,68 @@
+{
+  "run_up": {
+    "run_up_above_prediction": 0.4117780291259361,
+    "placebo_districts": 52,
+    "placebos_at_least_as_high": 2,
+    "narrowing_after": -0.18133965088876225,
+    "placebos_narrowing_at_least_as_much": 7,
+    "effect_by_baseline": {
+      "to_oct_2024": {
+        "published_districts": 0.1557666941918232,
+        "districts_chosen_again": 0.1557666941918232
+      },
+      "to_mar_2025": {
+        "published_districts": 0.11091425721495063,
+        "districts_chosen_again": 0.15386445012449723
+      },
+      "to_may_2025": {
+        "published_districts": 0.09316818936110405,
+        "districts_chosen_again": 0.12381656761786419
+      }
+    },
+    "dec_2024_to_may_2025_vs_year_before": {
+      "west_harlem": [
+        213,
+        199
+      ],
+      "west_harlem_by_month": {
+        "2024-12": [
+          28,
+          28
+        ],
+        "2025-01": [
+          41,
+          31
+        ],
+        "2025-02": [
+          26,
+          27
+        ],
+        "2025-03": [
+          28,
+          31
+        ],
+        "2025-04": [
+          47,
+          32
+        ],
+        "2025-05": [
+          43,
+          50
+        ]
+      },
+      "city": [
+        9013,
+        11065
+      ]
+    }
+  },
+  "inspections_without_odd_quarter": {
+    "quarter": "2022-09 to 2022-11",
+    "west_harlem_share": 0.5078534031413613,
+    "west_harlem_properties": 191,
+    "odds_all_quarters": -0.12080925994299396,
+    "odds_without_it_published_districts": -0.08902764678084107,
+    "odds_without_it_districts_chosen_again": -0.004895316593120702,
+    "p_chosen_again": 0.39622641509433965
+  }
+}
