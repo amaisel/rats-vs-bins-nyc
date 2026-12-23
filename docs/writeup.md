@@ -10,7 +10,7 @@ I compared West Harlem with the 10 districts whose rat reports had tracked it mo
 
 ![Left: West Harlem's quarterly rat reports against the number predicted from similar districts. Right: the same test on 52 districts without bins](../outputs/fig_main.png)
 
-The chart also shows West Harlem running well above prediction (about 41%) in the seven months before the bins, then closer to it afterwards. I left those months out of the comparison, as planned in advance, because the city later said a decline began during them and a new citywide bin rule started that November. A gap that high is unusual: only 2 of the 52 districts without bins had one. Someone comparing only with those months could read the narrowing afterwards (about 18%) as a benefit. I can't rule that out, but 7 of the 52 narrowed at least as much without bins, and adding most of those months to the baseline still gives 15% above prediction.
+The chart also shows West Harlem running well above prediction (about 41%) in the seven months before the bins, then closer to it afterwards. I left those months out of the comparison, as planned in advance, because a new citywide bin rule started that November and the city had announced six straight months of falling rat sightings. The plan took that streak to be West Harlem's. It appears to be citywide: from December 2024 to May 2025 reports fell 19% across the city but rose 7% in West Harlem. A gap that high is unusual: only 2 of the 52 districts without bins had one. Someone comparing only with those months could read the narrowing afterwards (about 18%) as a benefit. I can't rule that out, but 7 of the 52 narrowed at least as much without bins, and adding all of those months to the baseline still leaves West Harlem 9% above prediction (12% if the comparison districts are chosen again).
 
 City rat inspections don't settle it either. They point slightly toward fewer rats, but the range is very wide (from 76% lower odds of finding signs to 35% higher).
 
@@ -35,11 +35,12 @@ The real change is probably somewhere in between, because some people who used t
 
 - **Reports aren't rats.** They also depend on who calls 311, and new bins could change that.
 - **One check failed.** Noise complaints, which bins shouldn't affect, rose citywide in late 2024 but not in West Harlem. That looks like a citywide change in reporting. Heat complaints, the other check, showed no change.
+- **The comparison districts have more small buildings.** About 36% of their homes are in buildings with 1 to 9 units, against 8% in West Harlem. The November 2024 bin rule covers those buildings, so if it cut rat reports, it could hide some benefit of West Harlem's bins.
 - **It wasn't a blind test.** I had seen raw West Harlem numbers before the plan was written. The [plan](analysis-plan.md) fixed the method before this study downloaded its data, and the [changes](deviations.md) are logged.
 - **Some blocks had bins earlier.** A pilot in Hamilton Heights began in 2023. Leaving it out doesn't change the answer (31% above prediction).
 
 ## What's next
 
-Seven more districts are due to get bins. I've written [the plan for testing them together](expansion-plan.md) before their results exist. All seven should be enough to catch a drop of about 20%. The city's schedule puts the main result around 2029.
+Seven more districts are due to get bins. I've written [the plan for testing them together](expansion-plan.md) before their results exist. All seven should be enough to catch a drop of about 20%. If the last three districts finish by December 2027, the main result could come around March 2029.
 
 [Full results and checks](details.md) · [Independent reviews](reviews/), done by AI agents that hadn't done the work

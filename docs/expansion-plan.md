@@ -1,6 +1,6 @@
 # Expansion plan: do the bins cut rat reports across seven more districts?
 
-Status: v2, 2026-12-22. Version 2 (deviation 14) corrects the cause of the app gap, tightens the rule for new gaps and fixes the rebuild steps. No later data was seen in between. Written before any estimate of the bins' effect in these seven districts. Section 1 lists the later data that had already been seen or used. Frozen at the commit that merges this file to main. Later changes go in `docs/deviations.md`, with the date, the reason and what had been seen.
+Status: v2, 2026-12-22. Version 2 (deviation 14) corrects the cause of the app gap, tightens the rule for new gaps and fixes the rebuild steps. No later data was seen in between. Written before any estimate of the bins' effect in these seven districts. Section 1 lists the later data that had already been seen or used. Frozen at commit `f183b41`. Later changes go in `docs/deviations.md`, with the date, the reason and what had been seen.
 
 ## 1. What had already been seen
 

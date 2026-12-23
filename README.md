@@ -23,7 +23,7 @@ The maps show reports, not rats, and are exploratory. An interactive version is 
 ## What's here
 
 - [Analysis plan](docs/analysis-plan.md), frozen at commit [`eee1eec`](https://github.com/amaisel/rats-vs-bins-nyc/commit/eee1eec0cefcc930b5b58f41559a022a11bd36f7) (called `plan-v3` in the docs), and the [log of changes](docs/deviations.md) made after it.
-- [Expansion plan](docs/expansion-plan.md) for testing the next seven districts, written before their results exist. The main result is due around 2029.
+- [Expansion plan](docs/expansion-plan.md) for testing the next seven districts, written before their results exist. The main result could come around March 2029 if the last three districts finish by December 2027.
 - [Reviews](docs/reviews/) of the plan, results and write-ups. I built this with AI coding agents, and separate agents that hadn't done the work did the reviews. Their recomputation code is in `review/`.
 - `outputs/results.json`: every estimate of the bins' effect.
 
@@ -36,9 +36,10 @@ pip install -r requirements.txt
 python3 -m pytest
 python3 scripts/did.py            # estimates; rewrites outputs/results.json
 python3 scripts/figure.py         # the main chart
+python3 scripts/followup_checks.py  # other figures quoted in the write-ups
 ```
 
-Both read the committed data in `data/derived`, so they need no download.
+All three read the committed data in `data/derived`, so they need no download.
 
 To rebuild from raw data:
 
