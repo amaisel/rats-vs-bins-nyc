@@ -20,7 +20,7 @@ There is no evidence that the bins cut 311 rat reports more than happened anyway
 
 **The months before the bins.** From November 2024 to May 2025 West Harlem ran 41% above prediction. Adding those months to the baseline gives +9% with the same 10 districts, or +12% if they are chosen again. Stopping at March 2025 gives +11%, or +15% chosen again (the planned sensitivity). These and the placebo counts in the write-up are in `outputs/followup_checks.json`.
 
-**Small buildings.** Buildings with 1 to 9 units, which the November 2024 bin rule covers, hold 8% of West Harlem's homes and 36% of the comparison districts' (`outputs/small_building_share.json`). If that rule cut rat reports, the comparison districts would have fallen for that reason, and the estimate would understate any benefit of West Harlem's bins.
+**Small buildings.** Buildings with 1 to 9 units, which the November 2024 bin rule covers, hold 8% of West Harlem's homes and 36% of the comparison districts' (`outputs/small_building_share.json`), counted by tax lot, which is close to but not exactly by building. If that rule cut rat reports, the comparison districts would have fallen more for that reason, and the estimate would understate any benefit of West Harlem's bins.
 
 **The app gap does not change this answer.** West Harlem and its comparison districts relied on the app about equally (30% each), so the gap hits both. The same method on phone and web reports alone gives +14% (90% range −22% to +66%, p = 0.77), and on June to August 2025, before the gap, +29% (−14% to +94%).
 
