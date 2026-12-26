@@ -8,7 +8,7 @@ Did West Harlem's street trash bins cut rats more than would have happened anywa
 
 ![Left: West Harlem's quarterly rat reports against the number predicted from similar districts. Right: the same test on 52 districts without bins](outputs/fig_main.png)
 
-**The city's data has no rat reports from its 311 app for ten months, most likely because the app wasn't taking them. That makes the reported drops look bigger than they are.** The city said West Harlem's reports fell 23% that year. Counting only phone and web reports, they fell 2%. The true figure is probably somewhere in between, because some app users switched to the website. The gap hit the comparison districts equally, so it doesn't change the answer above.
+**The city's data has no rat reports from its 311 app for ten months, most likely because the app wasn't taking them. That makes the reported drops look bigger than they are.** The city reported a 23% drop in West Harlem's raw counts. After deduplication, reports fell 22% across all channels and 2% using phone and web alone. The true figure is probably somewhere in between, because some app users switched to the website. West Harlem and the comparison districts each filed about 30% of reports through the app before the gap. Using phone and web reports alone gives a similar result: 14% above prediction (90% range: 22% below to 66% above).
 
 West Harlem was already running above prediction in the months just before the bins. The write-up explains why those months were left out, as planned, and what changes if they aren't. Measured against only those months, reports fell 18% more than predicted, which is also within the range of chance (90% range: 42% drop to 7% rise).
 

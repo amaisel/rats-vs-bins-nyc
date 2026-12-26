@@ -29,7 +29,7 @@ That makes the headline drops look bigger than they are:
 
 *The first row counts one report per address per day. The second uses raw counts, as the news reports did.*
 
-The real change is probably somewhere in between, because some people who used the app switched to the website. The gap hit the comparison districts just as hard, so it doesn't change the main result: on phone and web reports alone, West Harlem is 14% above prediction (22% below to 66% above).
+The real change is probably somewhere in between, because some people who used the app switched to the website. West Harlem and its comparison districts got about 30% of their reports through the app before the gap. Using phone and web reports alone gives a similar estimate: West Harlem is 14% above prediction (90% range: 22% below to 66% above).
 
 ## How far to trust this
 
