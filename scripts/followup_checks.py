@@ -1,4 +1,4 @@
-"""Checks quoted in the write-ups that the main scripts don't make (deviations 7 and 16).
+"""Checks quoted in the write-ups that the main scripts don't make (deviations 7, 16 and 17).
 
 Reads the committed panels and drops every month after May 2026 on loading.
 Outputs: outputs/power_check_recent_descriptive.json, outputs/followup_checks.json, and with
@@ -64,6 +64,7 @@ def run_up(o1: pd.DataFrame) -> dict:
     sets = {u: R.choose_matched(wide, u, [d for d in pool if d != u], pre, "count") for u in [MN, *pool]}
     gap = {u: R.did_beta(o1, u, m, pre, up) for u, m in sets.items()}
     after = {u: R.did_beta(o1, u, m, up, post) for u, m in sets.items()}
+    spread = R.Inference(after[MN], {p: after[p] for p in pool})
     y = wide.sum(axis=1)
     now = months("2024-12", "2025-05")
     prior = now - 12
@@ -75,7 +76,8 @@ def run_up(o1: pd.DataFrame) -> dict:
                       "districts_chosen_again": pct(R.did_beta(o1, MN, again, b, post))}
     return {"run_up_above_prediction": pct(gap[MN]), "placebo_districts": len(pool),
             "placebos_at_least_as_high": sum(gap[p] >= gap[MN] for p in pool),
-            "narrowing_after": pct(after[MN]),
+            "narrowing_after": pct(after[MN]), "narrowing_after_range90": spread.range_pct,
+            "narrowing_after_p_one_sided": spread.p_one_sided,
             "placebos_narrowing_at_least_as_much": sum(after[p] <= after[MN] for p in pool),
             "effect_by_baseline": base,
             "dec_2024_to_may_2025_vs_year_before": {
