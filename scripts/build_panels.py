@@ -88,7 +88,7 @@ def drop_s3(district: pd.Series, lat: pd.Series, lon: pd.Series, poly) -> pd.Ser
     return district.where(~((district == R.TREATED).to_numpy() & inside))
 
 
-def main(s3: bool = False, through: str | None = None) -> None:
+def main(s3: bool = False, through: str | None = R.PUBLIC_THROUGH) -> None:
     DER.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     names, geoms = load_districts()
@@ -230,6 +230,9 @@ def main(s3: bool = False, through: str | None = None) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--s3", action="store_true")
-    parser.add_argument("--through", help="last included month-end date (YYYY-MM-DD)")
+    date_range = parser.add_mutually_exclusive_group()
+    date_range.add_argument("--through", default=R.PUBLIC_THROUGH,
+                            help="last included month-end date (YYYY-MM-DD, default: %(default)s)")
+    date_range.add_argument("--uncapped", action="store_true", help="use the full input window for the unlocked expansion")
     args = parser.parse_args()
-    main(s3=args.s3, through=args.through)
+    main(s3=args.s3, through=None if args.uncapped else args.through)

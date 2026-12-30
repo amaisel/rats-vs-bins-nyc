@@ -53,13 +53,15 @@ python3 scripts/did.py --matched-only
 python3 scripts/did.py
 python3 scripts/figure.py
 python3 scripts/followup_checks.py
-python3 scripts/app_gap.py
+python3 scripts/app_gap.py --src data/raw/sr311_rodent.csv
 python3 scripts/maps.py                # draft maps
 ```
 
-The refreshed West Harlem panels and draft maps use observations through September 30, 2026. The inspection panels include only complete quarters. The historical October extension is available with the original results. [Original results](https://github.com/amaisel/rats-vs-bins-nyc/blob/e58f906a658b33763e87b7e059bf8b2434b611f0/outputs/results.json)
+The West Harlem panel builder defaults to September 30, 2026, the same cutoff used by the draft maps. The inspection panels include only complete quarters. The West Harlem estimator requires a 311 panel through September 2026 or earlier. The historical October extension is available with the original results. [Original results](https://github.com/amaisel/rats-vs-bins-nyc/blob/e58f906a658b33763e87b7e059bf8b2434b611f0/outputs/results.json)
 
 The published address-year map and the frozen expansion study use their own inputs. `map311.py` and `build_expansion_panel.py` expect `data/raw/sr311_rodent_to_2026-09.csv.gz` from the same two 311 datasets, filtered to `complaint_type = 'Rodent'` from January 2015 through September 2026, with columns `unique_key, created_date, descriptor, open_data_channel_type, community_board, incident_address, bbl, latitude, longitude`. `expansion_power.py` also runs from its committed panel.
+
+For the future unlocked expansion run, use `python3 scripts/build_panels.py --uncapped` for the panel-building step in section 6 of the frozen plan. Run it in the separate checkout specified by the plan, so the expansion estimator receives HEAT negative-control data through the full analysis window. [Frozen expansion plan](docs/expansion-plan.md)
 
 `scripts/fetch.py` downloads the current NYC Open Data vintage. The city revises the source data, so a live download can yield different values. The December 22 raw extracts used for the original version were unavailable for this correction.
 

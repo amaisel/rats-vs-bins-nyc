@@ -23,10 +23,17 @@ def strip(res: dict) -> dict:
     return {k: v for k, v in res.items() if not k.startswith("_")}
 
 
+def load_public_o1() -> pd.DataFrame:
+    o1 = D.load_o1()
+    if o1["period"].max() > PUBLIC_DATA_END:
+        raise ValueError(f"West Harlem requires 311 panels through {PUBLIC_DATA_END}. Rerun scripts/build_panels.py.")
+    return o1
+
+
 def matched_only() -> None:
     pre_m, _ = D.windows(D.REAL_START, False)
     pre_q, _ = D.windows(D.REAL_START, True)
-    o1 = D.load_o1()
+    o1 = load_public_o1()
     o2 = D.load_o2(6)
     p1 = D.pool_o1(o1[o1["period"].isin(pre_m)], pre_m)
     p2 = D.pool_o2(o2[o2["period"].isin(pre_q)], pre_q)
@@ -56,11 +63,10 @@ def pretrend_outside(mn: dict, band: dict) -> int:
 
 def main() -> None:
     res: dict = {}
-    o1 = D.load_o1()
-    last = o1["period"].max()
+    o1 = load_public_o1()
     pre_m, post_m = D.windows(D.REAL_START, False)
     pre_q, post_q = D.windows(D.REAL_START, True)
-    res["data_last_month"] = str(last)
+    res["data_last_month"] = str(o1["period"].max())
 
     # ------------------------------------------------ O1 primary
     pool1 = D.pool_o1(o1, pre_m)
@@ -103,12 +109,6 @@ def main() -> None:
     # secondary
     res["O1_all_donors"] = D.run_all_donors(o1, pool1, pre_m, post_m, "poisson")
     res["O1_synth"] = D.run_synth(o1, pool1, pre_m, post_m, False)
-    if last > PUBLIC_DATA_END:
-        ext_end = last - 2  # Allow two complete months of reporting lag.
-        ext_m = pd.period_range(D.REAL_START, ext_end, freq="M")
-        pool_ext = [d for d in pool1 if not (d == "BK02" and ext_end >= pd.Period("2026-09", "M"))]
-        res["extended_post_end"] = str(ext_end)
-        res["O1_extended_post"] = strip(D.run(o1, pool_ext, pre_m, ext_m, "poisson", False))
     res["O1_vs_MN11_only"] = R.did_beta(o1, R.TREATED, ["MN11"], pre_m, post_m, "poisson")
     # sensitivities
     s1 = pd.period_range("2022-06", "2025-03", freq="M")
