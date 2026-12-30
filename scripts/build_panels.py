@@ -124,7 +124,8 @@ def main(s3: bool = False) -> None:
     dupclose = sr["resolution_description"].fillna("").str.contains("duplicate", case=False)
 
     def dedup_count(mask: pd.Series, name: str) -> pd.Series:
-        d = sr[mask & (sr["loc"] != "")].drop_duplicates(["loc", "day"])
+        # Street addresses are not unique across districts (especially boroughs).
+        d = sr[mask & (sr["loc"] != "")].drop_duplicates(["district", "loc", "day"])
         return d.groupby(["district", "period"]).size().rename(name)
 
     desc = sr["descriptor"].fillna("").str.strip().str.lower()
