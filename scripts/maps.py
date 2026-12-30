@@ -108,6 +108,22 @@ def draw(ax, geoms, values, cmap, norm, hatched=None, highlight=None, title=""):
     return pc
 
 
+def sighting_counts(sr: pd.DataFrame, names: list[str], geoms: list) -> pd.DataFrame:
+    """Count distinct reporting locations per day within each NTA, by calendar year."""
+    sr = sr.drop_duplicates("unique_key")
+    sr = sr[sr["descriptor"].fillna("").str.strip().str.lower() == "rat sighting"].copy()
+    sr["created"] = pd.to_datetime(sr["created_date"], errors="coerce")
+    sr = sr[sr["created"].dt.year.isin(YEARS)]
+    sr["nta"] = B.assign(sr["latitude"], sr["longitude"], names, geoms)
+    sr = sr[sr["nta"].notna()].copy()
+    sr["loc"] = [R.location_key(a, la, lo) for a, la, lo in zip(sr["incident_address"], sr["latitude"], sr["longitude"])]
+    sr = sr[sr["loc"] != ""].copy()
+    sr["day"] = sr["created"].dt.date
+    sr = sr.drop_duplicates(["nta", "loc", "day"])
+    c311 = sr.groupby(["nta", sr["created"].dt.year]).size().unstack(fill_value=0).reindex(names, fill_value=0)
+    return c311.reindex(columns=YEARS, fill_value=0)
+
+
 def main() -> None:
     (OUT / "drafts").mkdir(parents=True, exist_ok=True)
     names, geoms, meta = load_ntas()
@@ -120,18 +136,7 @@ def main() -> None:
     units = units.reindex(names).fillna(0)
 
     # ---------------- 311 rat sightings, dedup per location-day
-    sr = B.read("sr311_rodent.csv").drop_duplicates("unique_key")
-    sr = sr[sr["descriptor"].fillna("").str.strip().str.lower() == "rat sighting"].copy()
-    sr["created"] = pd.to_datetime(sr["created_date"], errors="coerce")
-    sr = sr[sr["created"].dt.year.isin(YEARS)]
-    sr["nta"] = B.assign(sr["latitude"], sr["longitude"], names, geoms)
-    sr = sr[sr["nta"].notna()].copy()
-    sr["loc"] = [R.location_key(a, la, lo) for a, la, lo in zip(sr["incident_address"], sr["latitude"], sr["longitude"])]
-    sr = sr[sr["loc"] != ""].copy()
-    sr["day"] = sr["created"].dt.date
-    sr = sr.drop_duplicates(["loc", "day"])
-    c311 = sr.groupby(["nta", sr["created"].dt.year]).size().unstack(fill_value=0).reindex(names, fill_value=0)
-    c311 = c311.reindex(columns=YEARS, fill_value=0)
+    c311 = sighting_counts(B.read("sr311_rodent.csv"), names, geoms)
     rate311 = c311.div(units.replace(0, np.nan), axis=0) * 1000
     rate311.to_csv(OUT / "nta_311_rate_per_1000_units.csv")
 
