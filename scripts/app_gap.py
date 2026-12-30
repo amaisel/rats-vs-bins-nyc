@@ -2,11 +2,12 @@
 
 Added 2026-12-22, after the West Harlem results were known (docs/deviations.md, entry 12). Measures
 the gap, what it does to year-over-year comparisons, and whether it changes the West Harlem estimate.
-Input: data/raw/sr311_rodent_to_2026-09.csv.gz. Output: outputs/app_gap.json,
+Input: --src PATH, or data/raw/sr311_rodent_to_2026-09.csv.gz by default. Output: outputs/app_gap.json,
 data/derived/o1_channel_monthly.csv.gz (district, period, all, phone_web, app; one per address per day)
 """
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import sys
@@ -23,9 +24,14 @@ GAP = pd.period_range("2025-09", "2026-07", freq="M")  # months with any days of
 FULL_GAP = pd.period_range("2025-10", "2026-06", freq="M")  # months with none at all
 
 
-def load() -> pd.DataFrame:
-    sr = pd.read_csv(B.RAW / "sr311_rodent_to_2026-09.csv.gz", dtype=str).drop_duplicates("unique_key")
+def load(src: pathlib.Path | None = None) -> pd.DataFrame:
+    capped = B.RAW / "sr311_rodent_to_2026-09.csv.gz"
+    if src is None and capped.exists():
+        src = capped
+    sr = pd.read_csv(src, dtype=str) if src is not None else B.read("sr311_rodent.csv")
     sr["created"] = pd.to_datetime(sr["created_date"])
+    end = pd.Timestamp(R.PUBLIC_THROUGH) + pd.Timedelta(days=1)
+    sr = sr[sr["created"] < end].drop_duplicates("unique_key")
     sr["period"] = sr["created"].dt.to_period("M")
     sr["app"] = sr["open_data_channel_type"] == "MOBILE"
     return sr
@@ -46,8 +52,8 @@ def panel(sr: pd.DataFrame) -> pd.DataFrame:
     return out.reindex(full, fill_value=0).fillna(0).astype(int).reset_index()
 
 
-def main() -> None:
-    sr = load()
+def main(src: pathlib.Path | None = None) -> None:
+    sr = load(src)
     app = sr.loc[sr["app"], "created"]
     out = {"last_app_report_before_gap": str(app[app < "2026-05-01"].max()),
            "first_app_report_after_gap": str(app[app > "2025-12-01"].min()),
@@ -104,4 +110,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--src", type=pathlib.Path, help="path to the 311 CSV or CSV.gz")
+    main(parser.parse_args().src)

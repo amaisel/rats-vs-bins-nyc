@@ -12,6 +12,7 @@ Run: python3 scripts/build_panels.py
 """
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import sys
@@ -87,7 +88,7 @@ def drop_s3(district: pd.Series, lat: pd.Series, lon: pd.Series, poly) -> pd.Ser
     return district.where(~((district == R.TREATED).to_numpy() & inside))
 
 
-def main(s3: bool = False) -> None:
+def main(s3: bool = False, through: str | None = R.PUBLIC_THROUGH) -> None:
     DER.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     names, geoms = load_districts()
@@ -95,14 +96,20 @@ def main(s3: bool = False) -> None:
     poly = shape(json.loads((ROOT / "data/s3_polygon.geojson").read_text())["features"][0]["geometry"]) if s3 else None
     checks: dict = {"n_districts": len(names)}
     unplaced = []
+    end = pd.Timestamp.max
+    if through is not None:
+        cutoff = pd.Timestamp(through)
+        if not cutoff.is_month_end:
+            raise ValueError("--through must be the last day of a month because the negative controls are monthly")
+        end = cutoff + pd.Timedelta(days=1)
 
     # ------------------------------------------------------------ 311 rodent
     sr = read("sr311_rodent.csv")
+    sr["created"] = pd.to_datetime(sr["created_date"], errors="coerce")
+    sr = sr[sr["created"] < end]
     n0 = len(sr)
     sr = sr.drop_duplicates("unique_key")
     checks["sr311_dupe_unique_keys_dropped"] = n0 - len(sr)
-    sr["created"] = pd.to_datetime(sr["created_date"], errors="coerce")
-    sr = sr[sr["created"].notna()]
     sr["period"] = sr["created"].dt.to_period("M")
     sr["day"] = sr["created"].dt.date
     sr["district"] = assign(sr["latitude"], sr["longitude"], names, geoms)
@@ -124,7 +131,8 @@ def main(s3: bool = False) -> None:
     dupclose = sr["resolution_description"].fillna("").str.contains("duplicate", case=False)
 
     def dedup_count(mask: pd.Series, name: str) -> pd.Series:
-        d = sr[mask & (sr["loc"] != "")].drop_duplicates(["loc", "day"])
+        # Street addresses are not unique across districts (especially boroughs).
+        d = sr[mask & (sr["loc"] != "")].drop_duplicates(["district", "loc", "day"])
         return d.groupby(["district", "period"]).size().rename(name)
 
     desc = sr["descriptor"].fillna("").str.strip().str.lower()
@@ -158,13 +166,13 @@ def main(s3: bool = False) -> None:
 
     # ------------------------------------------------------------ inspections
     ins = read("inspections.csv")
+    ins["date"] = pd.to_datetime(ins["inspection_date"], errors="coerce")
+    ins = ins[ins["date"] < end]
     n0 = len(ins)
     ins = ins.drop_duplicates()
     checks["inspection_exact_dupes_dropped"] = n0 - len(ins)
     checks["inspection_types"] = ins["inspection_type"].value_counts().to_dict()
     checks["inspection_results"] = ins["result"].value_counts().to_dict()
-    ins["date"] = pd.to_datetime(ins["inspection_date"], errors="coerce")
-    ins = ins[ins["date"].notna()]
     pluto = read("pluto.csv")
     pluto["bbl10"] = pd.to_numeric(pluto["bbl"], errors="coerce").astype("Int64").astype(str)
     pl = pluto.drop_duplicates("bbl10").set_index("bbl10")[["latitude", "longitude"]]
@@ -193,7 +201,8 @@ def main(s3: bool = False) -> None:
     init["month"] = init["date"].dt.to_period("M")
     for anchor in (6, 1):
         init["q"] = R.quarter_start(init["month"].reset_index(drop=True), anchor).values
-        first = init.sort_values(["date", "result", "job_id"], kind="mergesort").drop_duplicates(["prop", "q"])
+        complete = init[(init["q"] + 3).dt.start_time <= end]
+        first = complete.sort_values(["date", "result", "job_id"], kind="mergesort").drop_duplicates(["prop", "q"])
         g = first.groupby(["district", "q"]).agg(n=("rat", "size"), y=("rat", "sum"))
         qs = pd.PeriodIndex(sorted(first["q"].unique()), freq="M")
         g = g.reindex(pd.MultiIndex.from_product([names, qs], names=["district", "q"]), fill_value=0)
@@ -219,4 +228,11 @@ def main(s3: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    main(s3="--s3" in sys.argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--s3", action="store_true")
+    date_range = parser.add_mutually_exclusive_group()
+    date_range.add_argument("--through", default=R.PUBLIC_THROUGH,
+                            help="last included month-end date (YYYY-MM-DD, default: %(default)s)")
+    date_range.add_argument("--uncapped", action="store_true", help="use the full input window for the unlocked expansion")
+    args = parser.parse_args()
+    main(s3=args.s3, through=None if args.uncapped else args.through)

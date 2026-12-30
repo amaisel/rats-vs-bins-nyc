@@ -12,6 +12,7 @@ from scipy.optimize import minimize
 TREATED = "MN09"
 ADJACENT = ("MN07", "MN10", "MN12")
 N_MATCH = 10
+PUBLIC_THROUGH = "2026-09-30"
 
 # ---------------------------------------------------------------- addresses
 

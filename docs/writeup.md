@@ -44,3 +44,5 @@ The real change is probably somewhere in between, because some people who used t
 Seven more districts are due to get bins. I've written [the plan for testing them together](expansion-plan.md) before their results exist. All seven should be enough to catch a drop of about 20%. If the last three districts finish by December 2027, the main result could come around March 2029.
 
 [Full results and checks](details.md) · [Independent reviews](reviews/), done by AI agents that hadn't done the work
+
+*The December 30, 2026 correction updates the input snapshot and counts reports within districts. The headline estimate and conclusion hold. [Correction notes](deviations.md#december-30-2026-correction) · [Original write-up](https://github.com/amaisel/rats-vs-bins-nyc/blob/e58f906a658b33763e87b7e059bf8b2434b611f0/docs/writeup.md)*

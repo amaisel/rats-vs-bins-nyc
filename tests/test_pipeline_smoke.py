@@ -5,6 +5,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 import design as D  # noqa: E402
@@ -78,3 +79,12 @@ def test_pipeline(tmp_path, monkeypatch):
                                  "consistent with a reduction but not distinguishable from what would have happened anyway")
     assert res["O2"]["effect"] < -0.15
     assert set(res["O1_spillover"]) == {"MN07", "MN10", "MN12"}
+
+
+def test_west_harlem_rejects_a_late_311_panel(tmp_path, monkeypatch):
+    monkeypatch.setattr(did, "OUT", tmp_path)
+    monkeypatch.setattr(D, "load_o1", lambda: pd.DataFrame({"period": pd.PeriodIndex(["2026-10"], freq="M")}))
+    for analyze in (did.main, did.matched_only):
+        with pytest.raises(ValueError, match="West Harlem requires 311 panels through 2026-09"):
+            analyze()
+    assert not list(tmp_path.iterdir())

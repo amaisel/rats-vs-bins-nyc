@@ -1,0 +1,861 @@
+{
+  "created_utc": "2026-12-30T04:50:42.315675+00:00",
+  "source": "NYC Open Data, https://data.cityofnewyork.us",
+  "provenance": "Fresh audit inputs; the frozen December 22 raw files are still missing.",
+  "study_code": "76a276418d4192cc33f011ff47c816085ac28213",
+  "sensitivity_polygon": "Committed data/s3_polygon.geojson from the study revision",
+  "expansion_data": "The committed blind expansion panel is outside this rebuild.",
+  "files": {
+    "sr311_rodent.csv": {
+      "download_date_utc": "2026-12-29",
+      "partitions": [
+        {
+          "dataset": "76ig-c548",
+          "from": "2015-01-01",
+          "to_exclusive": "2015-04-01",
+          "rows": 4704
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2015-04-01",
+          "to_exclusive": "2015-07-01",
+          "rows": 8095
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2015-07-01",
+          "to_exclusive": "2015-10-01",
+          "rows": 9754
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2015-10-01",
+          "to_exclusive": "2016-01-01",
+          "rows": 6776
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2016-01-01",
+          "to_exclusive": "2016-04-01",
+          "rows": 6370
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2016-04-01",
+          "to_exclusive": "2016-07-01",
+          "rows": 8750
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2016-07-01",
+          "to_exclusive": "2016-10-01",
+          "rows": 9720
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2016-10-01",
+          "to_exclusive": "2017-01-01",
+          "rows": 6599
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2017-01-01",
+          "to_exclusive": "2017-04-01",
+          "rows": 7396
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2017-04-01",
+          "to_exclusive": "2017-07-01",
+          "rows": 9668
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2017-07-01",
+          "to_exclusive": "2017-10-01",
+          "rows": 10877
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2017-10-01",
+          "to_exclusive": "2018-01-01",
+          "rows": 7134
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2018-01-01",
+          "to_exclusive": "2018-04-01",
+          "rows": 6112
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2018-04-01",
+          "to_exclusive": "2018-07-01",
+          "rows": 9207
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2018-07-01",
+          "to_exclusive": "2018-10-01",
+          "rows": 10276
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2018-10-01",
+          "to_exclusive": "2019-01-01",
+          "rows": 6935
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2019-01-01",
+          "to_exclusive": "2019-04-01",
+          "rows": 6270
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2019-04-01",
+          "to_exclusive": "2019-07-01",
+          "rows": 9574
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2019-07-01",
+          "to_exclusive": "2019-10-01",
+          "rows": 9829
+        },
+        {
+          "dataset": "76ig-c548",
+          "from": "2019-10-01",
+          "to_exclusive": "2020-01-01",
+          "rows": 5971
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2020-01-01",
+          "to_exclusive": "2020-04-01",
+          "rows": 5274
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2020-04-01",
+          "to_exclusive": "2020-07-01",
+          "rows": 7163
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2020-07-01",
+          "to_exclusive": "2020-10-01",
+          "rows": 8934
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2020-10-01",
+          "to_exclusive": "2021-01-01",
+          "rows": 6212
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2021-01-01",
+          "to_exclusive": "2021-04-01",
+          "rows": 6644
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2021-04-01",
+          "to_exclusive": "2021-07-01",
+          "rows": 10770
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2021-07-01",
+          "to_exclusive": "2021-10-01",
+          "rows": 11726
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2021-10-01",
+          "to_exclusive": "2022-01-01",
+          "rows": 9669
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2022-01-01",
+          "to_exclusive": "2022-04-01",
+          "rows": 8337
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2022-04-01",
+          "to_exclusive": "2022-07-01",
+          "rows": 12067
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2022-07-01",
+          "to_exclusive": "2022-10-01",
+          "rows": 12628
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2022-10-01",
+          "to_exclusive": "2023-01-01",
+          "rows": 8089
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2023-01-01",
+          "to_exclusive": "2023-04-01",
+          "rows": 8943
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2023-04-01",
+          "to_exclusive": "2023-07-01",
+          "rows": 11196
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2023-07-01",
+          "to_exclusive": "2023-10-01",
+          "rows": 12899
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2023-10-01",
+          "to_exclusive": "2024-01-01",
+          "rows": 8710
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2024-01-01",
+          "to_exclusive": "2024-04-01",
+          "rows": 8629
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2024-04-01",
+          "to_exclusive": "2024-07-01",
+          "rows": 11584
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2024-07-01",
+          "to_exclusive": "2024-10-01",
+          "rows": 12023
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2024-10-01",
+          "to_exclusive": "2025-01-01",
+          "rows": 7490
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2025-01-01",
+          "to_exclusive": "2025-04-01",
+          "rows": 7153
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2025-04-01",
+          "to_exclusive": "2025-07-01",
+          "rows": 9929
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2025-07-01",
+          "to_exclusive": "2025-10-01",
+          "rows": 9808
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2025-10-01",
+          "to_exclusive": "2026-01-01",
+          "rows": 4422
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2026-01-01",
+          "to_exclusive": "2026-04-01",
+          "rows": 4602
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2026-04-01",
+          "to_exclusive": "2026-07-01",
+          "rows": 7558
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2026-07-01",
+          "to_exclusive": "2026-10-01",
+          "rows": 8684
+        },
+        {
+          "dataset": "erm2-nwe9",
+          "from": "2026-10-01",
+          "to_exclusive": "2026-12-23",
+          "rows": 6690
+        }
+      ],
+      "where": "complaint_type='Rodent'; created_date bounded by partition",
+      "order": ":id within each quarter",
+      "rows": 407850,
+      "sha256": "5f07be33845ac320755ce3f5bb9946e67de1b22666a60eb47311b584ea0555d8",
+      "bytes": 142293651
+    },
+    "sr311_negcontrols.csv": {
+      "download_date_utc": "2026-12-29",
+      "dataset": "erm2-nwe9",
+      "where": "complaint_type in('Noise - Residential','HEAT/HOT WATER'); 2021\u20132026 inclusive",
+      "group_by": [
+        "community_board",
+        "date_trunc_ym(created_date)",
+        "complaint_type"
+      ],
+      "annual_partition_rows": [
+        1548,
+        1541,
+        1537,
+        1540,
+        1522,
+        1455
+      ],
+      "rows": 9143,
+      "sha256": "94821480d5f6bf1b29251db0df644ba74d6109759c466524da5e55d67ecd7eb5",
+      "bytes": 531836
+    },
+    "community_districts.geojson": {
+      "download_date_utc": "2026-12-29",
+      "dataset": "5crt-au7u",
+      "features": 71,
+      "sha256": "e3588162f240bdc1ea2584b0e9232d342912a866491e8ff583144d680a7d7d20",
+      "bytes": 3791679
+    },
+    "nta2020.geojson": {
+      "download_date_utc": "2026-12-29",
+      "dataset": "9nt8-h7nd",
+      "features": 262,
+      "sha256": "3003b2a8e76c85b351f7cc4816a3724664ca5e0c45433997abe778115fa1f054",
+      "bytes": 4587227
+    },
+    "inspections.csv.gz": {
+      "dataset": "p937-wjvj",
+      "sha256": "f784daa7302bb68d17fac0af45382ebcb21ba3bf81e86374bc0cbbdc4d68c0a8",
+      "bytes": 122665233
+    },
+    "pluto.csv.gz": {
+      "dataset": "64uk-42ks",
+      "sha256": "fce3dd5aef28ddc9f8bf56c06af58ac4e3c64d3e7b53e42864fd4e23348efe8d",
+      "bytes": 16100950
+    }
+  },
+  "inspections_and_pluto_download_details": {
+    "inspections.csv.gz": {
+      "dataset": "p937-wjvj",
+      "source": "https://data.cityofnewyork.us/resource/p937-wjvj.csv",
+      "rows": 2394572,
+      "server_count": 2394572,
+      "select": "job_id,inspection_type,inspection_date,result,bbl,bin,boro_code,block,lot,house_number,street_name,zip_code,borough,latitude,longitude,community_board,nta",
+      "order_within_partition": ":id",
+      "source_metadata_before": {
+        "name": "Rodent Inspection",
+        "rowsUpdatedAt": 1798540272,
+        "viewLastModified": 1787691974,
+        "publicationDate": 1787691974
+      },
+      "source_metadata_after": {
+        "name": "Rodent Inspection",
+        "rowsUpdatedAt": 1798540272,
+        "viewLastModified": 1787691974,
+        "publicationDate": 1787691974
+      },
+      "downloaded_at": "2026-12-30T04:50:23.171832+00:00",
+      "sha256": "0915b3ce49e824493e8c6888085e8773ccf5174225a0f08e9394ed037dc915ce",
+      "gzip_sha256": "f784daa7302bb68d17fac0af45382ebcb21ba3bf81e86374bc0cbbdc4d68c0a8",
+      "partitions": [
+        {
+          "where": "inspection_date >= '2015-01-01T00:00:00' AND inspection_date < '2015-04-01T00:00:00'",
+          "rows": 29075
+        },
+        {
+          "where": "inspection_date >= '2015-04-01T00:00:00' AND inspection_date < '2015-07-01T00:00:00'",
+          "rows": 40203
+        },
+        {
+          "where": "inspection_date >= '2015-07-01T00:00:00' AND inspection_date < '2015-10-01T00:00:00'",
+          "rows": 33854
+        },
+        {
+          "where": "inspection_date >= '2015-10-01T00:00:00' AND inspection_date < '2016-01-01T00:00:00'",
+          "rows": 34224
+        },
+        {
+          "where": "inspection_date >= '2016-01-01T00:00:00' AND inspection_date < '2016-04-01T00:00:00'",
+          "rows": 44793
+        },
+        {
+          "where": "inspection_date >= '2016-04-01T00:00:00' AND inspection_date < '2016-07-01T00:00:00'",
+          "rows": 38637
+        },
+        {
+          "where": "inspection_date >= '2016-07-01T00:00:00' AND inspection_date < '2016-10-01T00:00:00'",
+          "rows": 48726
+        },
+        {
+          "where": "inspection_date >= '2016-10-01T00:00:00' AND inspection_date < '2017-01-01T00:00:00'",
+          "rows": 49806
+        },
+        {
+          "where": "inspection_date >= '2017-01-01T00:00:00' AND inspection_date < '2017-04-01T00:00:00'",
+          "rows": 60139
+        },
+        {
+          "where": "inspection_date >= '2017-04-01T00:00:00' AND inspection_date < '2017-07-01T00:00:00'",
+          "rows": 61573
+        },
+        {
+          "where": "inspection_date >= '2017-07-01T00:00:00' AND inspection_date < '2017-10-01T00:00:00'",
+          "rows": 61282
+        },
+        {
+          "where": "inspection_date >= '2017-10-01T00:00:00' AND inspection_date < '2018-01-01T00:00:00'",
+          "rows": 67025
+        },
+        {
+          "where": "inspection_date >= '2018-01-01T00:00:00' AND inspection_date < '2018-04-01T00:00:00'",
+          "rows": 62655
+        },
+        {
+          "where": "inspection_date >= '2018-04-01T00:00:00' AND inspection_date < '2018-07-01T00:00:00'",
+          "rows": 68804
+        },
+        {
+          "where": "inspection_date >= '2018-07-01T00:00:00' AND inspection_date < '2018-10-01T00:00:00'",
+          "rows": 61035
+        },
+        {
+          "where": "inspection_date >= '2018-10-01T00:00:00' AND inspection_date < '2019-01-01T00:00:00'",
+          "rows": 63715
+        },
+        {
+          "where": "inspection_date >= '2019-01-01T00:00:00' AND inspection_date < '2019-04-01T00:00:00'",
+          "rows": 67333
+        },
+        {
+          "where": "inspection_date >= '2019-04-01T00:00:00' AND inspection_date < '2019-07-01T00:00:00'",
+          "rows": 67658
+        },
+        {
+          "where": "inspection_date >= '2019-07-01T00:00:00' AND inspection_date < '2019-10-01T00:00:00'",
+          "rows": 55933
+        },
+        {
+          "where": "inspection_date >= '2019-10-01T00:00:00' AND inspection_date < '2020-01-01T00:00:00'",
+          "rows": 59136
+        },
+        {
+          "where": "inspection_date >= '2020-01-01T00:00:00' AND inspection_date < '2020-04-01T00:00:00'",
+          "rows": 32736
+        },
+        {
+          "where": "inspection_date >= '2020-04-01T00:00:00' AND inspection_date < '2020-07-01T00:00:00'",
+          "rows": 7422
+        },
+        {
+          "where": "inspection_date >= '2020-07-01T00:00:00' AND inspection_date < '2020-10-01T00:00:00'",
+          "rows": 21226
+        },
+        {
+          "where": "inspection_date >= '2020-10-01T00:00:00' AND inspection_date < '2021-01-01T00:00:00'",
+          "rows": 11150
+        },
+        {
+          "where": "inspection_date >= '2021-01-01T00:00:00' AND inspection_date < '2021-04-01T00:00:00'",
+          "rows": 12792
+        },
+        {
+          "where": "inspection_date >= '2021-04-01T00:00:00' AND inspection_date < '2021-07-01T00:00:00'",
+          "rows": 30892
+        },
+        {
+          "where": "inspection_date >= '2021-07-01T00:00:00' AND inspection_date < '2021-10-01T00:00:00'",
+          "rows": 40129
+        },
+        {
+          "where": "inspection_date >= '2021-10-01T00:00:00' AND inspection_date < '2022-01-01T00:00:00'",
+          "rows": 22693
+        },
+        {
+          "where": "inspection_date >= '2022-01-01T00:00:00' AND inspection_date < '2022-04-01T00:00:00'",
+          "rows": 49218
+        },
+        {
+          "where": "inspection_date >= '2022-04-01T00:00:00' AND inspection_date < '2022-07-01T00:00:00'",
+          "rows": 63421
+        },
+        {
+          "where": "inspection_date >= '2022-07-01T00:00:00' AND inspection_date < '2022-10-01T00:00:00'",
+          "rows": 66427
+        },
+        {
+          "where": "inspection_date >= '2022-10-01T00:00:00' AND inspection_date < '2023-01-01T00:00:00'",
+          "rows": 62119
+        },
+        {
+          "where": "inspection_date >= '2023-01-01T00:00:00' AND inspection_date < '2023-04-01T00:00:00'",
+          "rows": 67838
+        },
+        {
+          "where": "inspection_date >= '2023-04-01T00:00:00' AND inspection_date < '2023-07-01T00:00:00'",
+          "rows": 65885
+        },
+        {
+          "where": "inspection_date >= '2023-07-01T00:00:00' AND inspection_date < '2023-10-01T00:00:00'",
+          "rows": 55070
+        },
+        {
+          "where": "inspection_date >= '2023-10-01T00:00:00' AND inspection_date < '2024-01-01T00:00:00'",
+          "rows": 55402
+        },
+        {
+          "where": "inspection_date >= '2024-01-01T00:00:00' AND inspection_date < '2024-04-01T00:00:00'",
+          "rows": 57709
+        },
+        {
+          "where": "inspection_date >= '2024-04-01T00:00:00' AND inspection_date < '2024-07-01T00:00:00'",
+          "rows": 65107
+        },
+        {
+          "where": "inspection_date >= '2024-07-01T00:00:00' AND inspection_date < '2024-10-01T00:00:00'",
+          "rows": 61216
+        },
+        {
+          "where": "inspection_date >= '2024-10-01T00:00:00' AND inspection_date < '2025-01-01T00:00:00'",
+          "rows": 50565
+        },
+        {
+          "where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2025-04-01T00:00:00'",
+          "rows": 54288
+        },
+        {
+          "where": "inspection_date >= '2025-04-01T00:00:00' AND inspection_date < '2025-07-01T00:00:00'",
+          "rows": 58068
+        },
+        {
+          "where": "inspection_date >= '2025-07-01T00:00:00' AND inspection_date < '2025-10-01T00:00:00'",
+          "rows": 58814
+        },
+        {
+          "where": "inspection_date >= '2025-10-01T00:00:00' AND inspection_date < '2026-01-01T00:00:00'",
+          "rows": 45597
+        },
+        {
+          "where": "inspection_date >= '2026-01-01T00:00:00' AND inspection_date < '2026-04-01T00:00:00'",
+          "rows": 50760
+        },
+        {
+          "where": "inspection_date >= '2026-04-01T00:00:00' AND inspection_date < '2026-07-01T00:00:00'",
+          "rows": 60472
+        },
+        {
+          "where": "inspection_date >= '2026-07-01T00:00:00' AND inspection_date < '2026-10-01T00:00:00'",
+          "rows": 48932
+        },
+        {
+          "where": "inspection_date >= '2026-10-01T00:00:00' AND inspection_date < '2026-12-23T00:00:00'",
+          "rows": 43018
+        }
+      ]
+    },
+    "pluto.csv.gz": {
+      "dataset": "64uk-42ks",
+      "source": "https://data.cityofnewyork.us/resource/64uk-42ks.csv",
+      "rows": 858312,
+      "server_count": 858312,
+      "select": "bbl,borough,block,lot,cd,address,unitsres,unitstotal,bldgclass,landuse,latitude,longitude",
+      "order_within_partition": ":id",
+      "source_metadata_before": {
+        "name": "Primary Land Use Tax Lot Output (PLUTO)",
+        "rowsUpdatedAt": 1795476446,
+        "viewLastModified": 1795465895,
+        "publicationDate": 1779987139
+      },
+      "source_metadata_after": {
+        "name": "Primary Land Use Tax Lot Output (PLUTO)",
+        "rowsUpdatedAt": 1795476446,
+        "viewLastModified": 1795465895,
+        "publicationDate": 1779987139
+      },
+      "downloaded_at": "2026-12-30T04:48:54.422205+00:00",
+      "sha256": "ea4fa279666b08b6341b174c1081a4fe9d86bef222e43880c2fff9ef043f2499",
+      "gzip_sha256": "fce3dd5aef28ddc9f8bf56c06af58ac4e3c64d3e7b53e42864fd4e23348efe8d",
+      "partitions": [
+        {
+          "where": "borough='BK' AND bbl >= 3000010001 AND bbl < 3010010001",
+          "rows": 23377
+        },
+        {
+          "where": "borough='BK' AND bbl >= 3010010001 AND bbl < 3020010001",
+          "rows": 40135
+        },
+        {
+          "where": "borough='BK' AND bbl >= 3020010001 AND bbl < 3030010001",
+          "rows": 15752
+        },
+        {
+          "where": "borough='BK' AND bbl >= 3030010001 AND bbl < 3040010001",
+          "rows": 24061
+        },
+        {
+          "where": "borough='BK' AND bbl >= 3040010001 AND bbl < 3050010001",
+          "rows": 29517
+        },
+        {
+          "where": "borough='BK' AND bbl >= 3050010001 AND bbl < 3060010001",
+          "rows": 39386
+        },
+        {
+          "where": "borough='BK' AND bbl >= 3060010001 AND bbl < 3070010001",
+          "rows": 37951
+        },
+        {
+          "where": "borough='BK' AND bbl >= 3070010001 AND bbl < 3080010001",
+          "rows": 38238
+        },
+        {
+          "where": "borough='BK' AND bbl >= 3080010001 AND bbl < 3089550393",
+          "rows": 27633
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2000008900 AND bbl < 2010008900",
+          "rows": 1
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2010008900 AND bbl < 2020008900",
+          "rows": 0
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2020008900 AND bbl < 2030008900",
+          "rows": 16237
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2030008900 AND bbl < 2040008900",
+          "rows": 23252
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2040008900 AND bbl < 2050008900",
+          "rows": 29051
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2050008900 AND bbl < 2060008900",
+          "rows": 20838
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2060008900 AND bbl < 2070008900",
+          "rows": 0
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2070008900 AND bbl < 2080008900",
+          "rows": 0
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2080008900 AND bbl < 2090008900",
+          "rows": 0
+        },
+        {
+          "where": "borough='BX' AND bbl >= 2090008900 AND bbl < 2099998901",
+          "rows": 5
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1000010010 AND bbl < 1010010010",
+          "rows": 16304
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1010010010 AND bbl < 1020010010",
+          "rows": 20696
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1020010010 AND bbl < 1030010010",
+          "rows": 5549
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1030010010 AND bbl < 1040010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1040010010 AND bbl < 1050010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1050010010 AND bbl < 1060010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1060010010 AND bbl < 1070010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1070010010 AND bbl < 1080010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1080010010 AND bbl < 1090010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1090010010 AND bbl < 1100010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1100010010 AND bbl < 1110010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1110010010 AND bbl < 1120010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1120010010 AND bbl < 1130010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1130010010 AND bbl < 1140010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1140010010 AND bbl < 1150010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1150010010 AND bbl < 1160010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1160010010 AND bbl < 1170010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1170010010 AND bbl < 1180010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1180010010 AND bbl < 1190010010",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1190010010 AND bbl < 1200000000",
+          "rows": 0
+        },
+        {
+          "where": "borough='MN' AND bbl >= 1200000000 AND bbl <= 1999990009",
+          "rows": 1
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4000060001 AND bbl < 4010060001",
+          "rows": 22670
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4010060001 AND bbl < 4020060001",
+          "rows": 28361
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4020060001 AND bbl < 4030060001",
+          "rows": 21715
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4030060001 AND bbl < 4040060001",
+          "rows": 28252
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4040060001 AND bbl < 4050060001",
+          "rows": 17461
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4050060001 AND bbl < 4060060001",
+          "rows": 17860
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4060060001 AND bbl < 4070060001",
+          "rows": 18172
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4070060001 AND bbl < 4080060001",
+          "rows": 16172
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4080060001 AND bbl < 4090060001",
+          "rows": 19528
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4090060001 AND bbl < 4100060001",
+          "rows": 28620
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4100060001 AND bbl < 4110060001",
+          "rows": 24357
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4110060001 AND bbl < 4120060001",
+          "rows": 24775
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4120060001 AND bbl < 4130060001",
+          "rows": 22068
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4130060001 AND bbl < 4140060001",
+          "rows": 15097
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4140060001 AND bbl < 4150060001",
+          "rows": 4006
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4150060001 AND bbl < 4160060001",
+          "rows": 8844
+        },
+        {
+          "where": "borough='QN' AND bbl >= 4160060001 AND bbl < 4163500501",
+          "rows": 6486
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5000010010 AND bbl < 5010010010",
+          "rows": 29647
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5010010010 AND bbl < 5020010010",
+          "rows": 14423
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5020010010 AND bbl < 5030010010",
+          "rows": 12362
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5030010010 AND bbl < 5040010010",
+          "rows": 15828
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5040010010 AND bbl < 5050010010",
+          "rows": 11862
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5050010010 AND bbl < 5060010010",
+          "rows": 18303
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5060010010 AND bbl < 5070010010",
+          "rows": 13300
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5070010010 AND bbl < 5080010010",
+          "rows": 8838
+        },
+        {
+          "where": "borough='SI' AND bbl >= 5080010010 AND bbl < 5080500095",
+          "rows": 1321
+        }
+      ]
+    }
+  }
+}

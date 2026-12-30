@@ -6,6 +6,7 @@ fewer than 30 inspected properties are hatched.
 311: deduplicated rat sightings per 1,000 residential units (PLUTO) -- see docs/deviations.md
 (2020 Census NTA population was not available from an allowed source).
 Change maps: 2018-2019 vs 2024-2025, log ratio, highlighted only if Benjamini-Hochberg at 10% FDR.
+Both input series end on September 30, 2026 to preserve expansion-study blinding.
 Outputs: outputs/maps/drafts/*.png and outputs/maps/nta_*.csv
 """
 from __future__ import annotations
@@ -31,6 +32,8 @@ import ratlib as R  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW, OUT = ROOT / "data/raw", ROOT / "outputs/maps"
 YEARS = list(range(2018, 2027))
+MAP_END = pd.Timestamp(R.PUBLIC_THROUGH) + pd.Timedelta(days=1)
+YEAR_LABELS = {2020: "2020 (COVID)", 2026: "2026 (Jan–Sep)"}
 EARLY, LATE = (2018, 2019), (2024, 2025)
 MIN_N = 30
 RNG = np.random.default_rng(20261222)
@@ -108,6 +111,22 @@ def draw(ax, geoms, values, cmap, norm, hatched=None, highlight=None, title=""):
     return pc
 
 
+def sighting_counts(sr: pd.DataFrame, names: list[str], geoms: list) -> pd.DataFrame:
+    """Count distinct reporting locations per day within each NTA, by calendar year."""
+    sr = sr.drop_duplicates("unique_key")
+    sr = sr[sr["descriptor"].fillna("").str.strip().str.lower() == "rat sighting"].copy()
+    sr["created"] = pd.to_datetime(sr["created_date"], errors="coerce")
+    sr = sr[sr["created"].dt.year.isin(YEARS) & (sr["created"] < MAP_END)]
+    sr["nta"] = B.assign(sr["latitude"], sr["longitude"], names, geoms)
+    sr = sr[sr["nta"].notna()].copy()
+    sr["loc"] = [R.location_key(a, la, lo) for a, la, lo in zip(sr["incident_address"], sr["latitude"], sr["longitude"])]
+    sr = sr[sr["loc"] != ""].copy()
+    sr["day"] = sr["created"].dt.date
+    sr = sr.drop_duplicates(["nta", "loc", "day"])
+    c311 = sr.groupby(["nta", sr["created"].dt.year]).size().unstack(fill_value=0).reindex(names, fill_value=0)
+    return c311.reindex(columns=YEARS, fill_value=0)
+
+
 def main() -> None:
     (OUT / "drafts").mkdir(parents=True, exist_ok=True)
     names, geoms, meta = load_ntas()
@@ -120,18 +139,7 @@ def main() -> None:
     units = units.reindex(names).fillna(0)
 
     # ---------------- 311 rat sightings, dedup per location-day
-    sr = B.read("sr311_rodent.csv").drop_duplicates("unique_key")
-    sr = sr[sr["descriptor"].fillna("").str.strip().str.lower() == "rat sighting"].copy()
-    sr["created"] = pd.to_datetime(sr["created_date"], errors="coerce")
-    sr = sr[sr["created"].dt.year.isin(YEARS)]
-    sr["nta"] = B.assign(sr["latitude"], sr["longitude"], names, geoms)
-    sr = sr[sr["nta"].notna()].copy()
-    sr["loc"] = [R.location_key(a, la, lo) for a, la, lo in zip(sr["incident_address"], sr["latitude"], sr["longitude"])]
-    sr = sr[sr["loc"] != ""].copy()
-    sr["day"] = sr["created"].dt.date
-    sr = sr.drop_duplicates(["loc", "day"])
-    c311 = sr.groupby(["nta", sr["created"].dt.year]).size().unstack(fill_value=0).reindex(names, fill_value=0)
-    c311 = c311.reindex(columns=YEARS, fill_value=0)
+    c311 = sighting_counts(B.read("sr311_rodent.csv"), names, geoms)
     rate311 = c311.div(units.replace(0, np.nan), axis=0) * 1000
     rate311.to_csv(OUT / "nta_311_rate_per_1000_units.csv")
 
@@ -156,7 +164,7 @@ def main() -> None:
     ins = B.read("inspections.csv").drop_duplicates()
     ins = ins[ins["inspection_type"].fillna("").str.strip().str.lower() == "initial"].copy()
     ins["date"] = pd.to_datetime(ins["inspection_date"], errors="coerce")
-    ins = ins[ins["date"].dt.year.isin(YEARS)]
+    ins = ins[ins["date"].dt.year.isin(YEARS) & (ins["date"] < MAP_END)]
     ins["nta"] = B.assign(ins["latitude"], ins["longitude"], names, geoms)
     ins = ins[ins["nta"].notna()].copy()
     bbl = pd.to_numeric(ins["bbl"], errors="coerce").astype("Int64").astype(str)
@@ -237,7 +245,7 @@ def main() -> None:
     norm1 = Normalize(0, float(np.nanpercentile(shrunk.values, 98)))
     for ax, yr in zip(axes.flat, YEARS):
         pc = draw(ax, geoms, shrunk[yr].values, "magma_r", norm1, hatched=(n[yr] < MIN_N).values,
-                  title=f"{yr}{' (partial)' if yr == 2026 else ''}{' (COVID)' if yr == 2020 else ''}")
+                  title=YEAR_LABELS.get(yr, str(yr)))
     fig.colorbar(pc, ax=axes, shrink=0.5, label="Share of inspected properties with active rat signs (shrunk)")
     fig.suptitle("Initial inspections: first per property per year. Hatched: fewer than 30 properties.\n"
                  "Rat Mitigation Zone sweeps make rates not fully comparable across areas and years. DRAFT")
@@ -250,7 +258,7 @@ def main() -> None:
     for ax, yr in zip(axes.flat, YEARS):
         pc = draw(ax, geoms, rate311[yr].clip(lower=norm2.vmin).values, "viridis_r", norm2,
                   hatched=(units < 200).values,
-                  title=f"{yr}{' (partial)' if yr == 2026 else ''}{' (COVID)' if yr == 2020 else ''}")
+                  title=YEAR_LABELS.get(yr, str(yr)))
     fig.colorbar(pc, ax=axes, shrink=0.5, label="Rat sightings to 311 per 1,000 homes (deduplicated)")
     fig.suptitle("311 rat sightings by neighbourhood. Hatched: fewer than 200 homes. DRAFT")
     fig.savefig(OUT / "drafts/rat311_by_year.png", dpi=110)
