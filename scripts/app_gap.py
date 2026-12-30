@@ -2,7 +2,7 @@
 
 Added 2026-12-22, after the West Harlem results were known (docs/deviations.md, entry 12). Measures
 the gap, what it does to year-over-year comparisons, and whether it changes the West Harlem estimate.
-Input: data/raw/sr311_rodent_to_2026-09.csv.gz. Output: outputs/app_gap.json,
+Input: the archived 311 extract or data/raw/sr311_rodent_to_2026-09.csv.gz. Output: outputs/app_gap.json,
 data/derived/o1_channel_monthly.csv.gz (district, period, all, phone_web, app; one per address per day)
 """
 from __future__ import annotations
@@ -24,8 +24,11 @@ FULL_GAP = pd.period_range("2025-10", "2026-06", freq="M")  # months with none a
 
 
 def load() -> pd.DataFrame:
-    sr = pd.read_csv(B.RAW / "sr311_rodent_to_2026-09.csv.gz", dtype=str).drop_duplicates("unique_key")
+    capped = B.RAW / "sr311_rodent_to_2026-09.csv.gz"
+    sr = pd.read_csv(capped, dtype=str) if capped.exists() else B.read("sr311_rodent.csv")
     sr["created"] = pd.to_datetime(sr["created_date"])
+    end = pd.Timestamp(R.PUBLIC_THROUGH) + pd.Timedelta(days=1)
+    sr = sr[sr["created"] < end].drop_duplicates("unique_key")
     sr["period"] = sr["created"].dt.to_period("M")
     sr["app"] = sr["open_data_channel_type"] == "MOBILE"
     return sr

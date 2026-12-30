@@ -84,3 +84,8 @@ def test_build_panels_small(tmp_path, monkeypatch):
     assert checks["field_polygon_agreement"]["MN09"] == 1.0
     nc = pd.read_csv(der / "negcontrols_monthly.csv.gz")
     assert nc[(nc.district == "MN09") & (nc.period == "2025-06")].noise_res.iloc[0] == 5
+
+    B.main(through="2025-06-30")
+    assert set(pd.read_csv(der / "o1_monthly.csv.gz").period) == {"2025-06"}
+    assert pd.read_csv(der / "o2_quarterly_a6.csv.gz").empty  # June–August straddles the cutoff
+    assert set(pd.read_csv(der / "o2_quarterly_a1.csv.gz").period) == {"2025-04"}
