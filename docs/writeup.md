@@ -10,7 +10,7 @@ I compared West Harlem with the 10 districts whose rat reports had tracked it mo
 
 ![Left: West Harlem's quarterly rat reports against the number predicted from similar districts. Right: the same test on 52 districts without bins](../outputs/fig_main.png)
 
-The chart also shows West Harlem running well above prediction (about 41%) in the seven months before the bins, then closer to it afterwards. I left those months out of the comparison, as planned in advance, because a new citywide bin rule started that November and the city had announced six straight months of falling rat sightings. The plan took that streak to be West Harlem's. It appears to be citywide: from December 2024 to May 2025 reports fell 19% across the city but rose 7% in West Harlem. Running 41% above prediction is unusual: only 2 of the 52 districts without bins ran that high. Someone comparing only with those months could read the narrowing afterwards (about 18%) as a benefit. I can't rule that out, but 7 of the 52 narrowed at least as much without bins, and adding all of those months to the baseline still leaves West Harlem 9% above prediction (12% if the comparison districts are chosen again).
+The chart also shows West Harlem running well above prediction (about 41%) in the seven months before the bins, then closer to it afterwards. I left those months out of the comparison, as planned in advance, because a new citywide bin rule started that November and the city had announced six straight months of falling rat sightings. The plan took that streak to be West Harlem's. It was citywide: from December 2024 to May 2025 reports fell 19% across the city but rose 7% in West Harlem. Running 41% above prediction is unusual: only 2 of the 52 districts without bins ran that high. Someone comparing only with those months could read the narrowing afterwards (about 18%) as a benefit. There is a case for that comparison, because the November 2024 rule applied both before and after the bins. I can't rule a benefit out, but the 90% range runs from a 42% drop to a 7% rise, 7 of the 52 narrowed at least as much without bins, and adding all of those months to the baseline still leaves West Harlem 9% above prediction (12% if the comparison districts are chosen again).
 
 City rat inspections don't settle it either. They point slightly toward fewer rats, but the range is very wide (from 76% lower odds of finding signs to 35% higher).
 
@@ -29,7 +29,7 @@ That makes the headline drops look bigger than they are:
 
 *The first row counts one report per address per day. The second uses raw counts, as the news reports did.*
 
-The real change is probably somewhere in between, because some people who used the app switched to the website. The gap hit the comparison districts just as hard, so it doesn't change the main result: on phone and web reports alone, West Harlem is 14% above prediction (22% below to 66% above).
+The real change is probably somewhere in between, because some people who used the app switched to the website. West Harlem and its comparison districts got about 30% of their reports through the app before the gap. Using phone and web reports alone gives a similar estimate: West Harlem is 14% above prediction (90% range: 22% below to 66% above).
 
 ## How far to trust this
 

@@ -4,6 +4,11 @@
     "placebo_districts": 52,
     "placebos_at_least_as_high": 2,
     "narrowing_after": -0.18133965088876225,
+    "narrowing_after_range90": [
+      -0.4189797848329533,
+      0.06702615456658045
+    ],
+    "narrowing_after_p_one_sided": 0.1509433962264151,
     "placebos_narrowing_at_least_as_much": 7,
     "effect_by_baseline": {
       "to_oct_2024": {
